@@ -122,10 +122,12 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
 
     /* ---- Stage stepper: where the learner is in the lifecycle ---- */
     .stepper {
-      position: absolute; top: -0.2em; left: 0; right: 0;
-      display: flex; justify-content: center; gap: 0.34em;
+      /* In normal flow, so whatever follows always starts below it, at any scale. */
+      position: static; margin: 0 0 2.2em;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 0.34em;
       font-size: 0.3em; letter-spacing: 0.06em; text-transform: uppercase;
     }
+    .reveal .stepper + h2, .reveal .stepper + .causes { margin-top: 0 !important; }
     .stepper .step { color: #3a4049; padding-bottom: 0.35em; border-bottom: 2px solid #2a2f38; }
     .stepper .step.done { color: var(--dim); border-bottom-color: var(--dim); }
     .stepper .step.here { color: var(--accent); border-bottom-color: var(--accent); font-weight: 700; }
