@@ -2,7 +2,7 @@
 # which provides md(), code() and module_body().
 
 md(r"""
-# Reasoning Shortcuts in Neurosymbolic Learning
+# Right Answer, Wrong Reason: Reasoning Shortcuts in Neurosymbolic Learning
 
 Neurosymbolic (NeSy) models split a task into two halves:
 
@@ -188,7 +188,7 @@ A model that passes 1 and 2 but fails 3 is *not* demonstrating a reasoning short
 
 **How the plateau test was chosen, and what it does not show.**
 
-- *The criterion was revised after we looked at the learning curves.* Our first version required the held-out accuracy to vary by less than 0.01 (max minus min) over the last 10 epochs. Two curves failed it for reasons that were not training progress. One static run (disentangled, 2,000 pairs, seed 2) has a transient Adam loss spike at epochs 94 to 97 that recovers by epoch 98. On a 2,000-pair test set, held-out accuracy also jitters by about ±0.005 from epoch to epoch. Because the threshold was set after seeing the data, treat it as a reasonable working rule, not a pre-registered test.
+- *The criterion was revised after we looked at the learning curves.* Our first version required the held-out accuracy to vary by less than 0.01 (max minus min) over the last 10 epochs. Two curves failed it for reasons that were not training progress. One static run (disentangled, 2,000 pairs, seed 2) has a transient Adam loss spike at epochs 94 to 97 that recovers by epoch 98. On a 2,000-pair test set, held-out accuracy also jitters by about ±0.005 from epoch to epoch. Because the threshold was set after seeing the held-out curves, it is an **exploratory** working rule, not a pre-registered test: the same held-out pairs informed the criterion and are used to report results. Confirmatory work should choose such criteria on a separate validation set and evaluate once on an untouched test set.
 - *Why medians rather than means:* a median over 5 epochs ignores a one- or two-epoch spike, while a mean is pulled by it. With the median rule every run in `results/` passes, and the largest drift is 0.0085.
 - *Why 5-epoch windows:* the 120,000-pair runs train for only 20 epochs, so a 10-epoch window would compare against the first epochs of training.
 - *A plateau is local evidence only.* It indicates that held-out accuracy has recently stabilized under the current training configuration. It does **not** show that the model has reached a global optimum of the training objective; a different optimiser, schedule or initialisation might do better.
@@ -327,7 +327,7 @@ As the training set grows 60-fold, the entangled encoder's held-out **task accur
 A defensible interpretation:
 
 1. **Persistent semantic misalignment.** More data substantially improves the entangled encoder's held-out task accuracy (0.853 at 30,000 pairs, 0.904 at 120,000), while its concept F1 stays near 0.52. If the concept deficit were only memorisation, more data should have repaired the concepts along with the label; it did not.
-2. **The task-performance ceiling is not yet established.** Its held-out task accuracy remains below the disentangled reference (0.853 versus 0.978 at 30,000 pairs; 0.904 at 120,000, still about 0.07 short), so it fails our ceiling criterion. These results demonstrate persistent semantic misalignment but do not yet establish that the entangled encoder has reached the task-performance ceiling, and so do not by themselves establish a reasoning shortcut in the strict two-condition sense.
+2. **The task-performance ceiling is not yet established.** The larger entangled runs fail *two* parts of the criterion. Their mean **training** task accuracy is 0.972 (30,000 pairs) and 0.952 (120,000 pairs), below the 0.99 fit threshold, and their held-out task accuracy remains below the disentangled reference (0.853 versus 0.978 at 30,000 pairs; 0.904 at 120,000, still about 0.07 short). These results demonstrate persistent semantic misalignment but do not yet establish that the entangled encoder has reached the task-performance ceiling, and so do not by themselves establish a reasoning shortcut in the strict two-condition sense.
 
 This is the general lesson of the section: state the mechanism you claim, then run the test that could contradict it, and report what the test actually shows.
 """)

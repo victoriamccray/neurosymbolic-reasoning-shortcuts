@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Reasoning Shortcuts in Neurosymbolic Learning</title>
+  <title>Right Answer, Wrong Reason: Reasoning Shortcuts in Neurosymbolic Learning</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <style>
@@ -280,7 +280,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
 <!-- 1 -->
 <section class="center">
   <p class="kicker">Neurosymbolic learning · education track</p>
-  <h1 style="margin-top:0.5em;">Reasoning shortcuts in<br/>neurosymbolic learning</h1>
+  <h1 style="margin-top:0.5em;">Right answer, wrong reason:<br/>reasoning shortcuts in<br/>neurosymbolic learning</h1>
   <p class="lead accent" style="margin-top:0.4em;">When correct outputs hide invalid concepts.</p>
   <p class="citation">
     Worked example: Marconato, Teso, Vergari &amp; Passerini (2023).<br/>
@@ -752,10 +752,10 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
     <tr class="fragment"><td class="warn">Entangled</td><td>30,000</td><td>0.853 ± 0.004</td><td class="warn">0.520 ± 0.002</td></tr>
     <tr class="fragment"><td class="warn">Entangled</td><td>120,000</td><td>0.904 ± 0.005</td><td class="warn">0.531 ± 0.001</td></tr>
   </table>
-  <p class="note dim" style="font-size:0.5em;">Mean ± sd over 5 seeds (2,000 pairs, 100 epochs) or 3 seeds (30,000 pairs, 30 epochs; 120,000 pairs, 20 epochs). Every run passed a plateau test, median of the last 5 epochs within 0.01 of the 5 before, chosen after inspecting the curves. A plateau is local: it does not prove a global optimum.</p>
+  <p class="note dim" style="font-size:0.5em;">Mean ± sd over 5 seeds (2,000 pairs, 100 epochs) or 3 seeds (30,000 pairs, 30 epochs; 120,000 pairs, 20 epochs). Every run passed an exploratory plateau test (median of the last 5 epochs within 0.01 of the 5 before), chosen after inspecting the held-out curves; confirmatory work should use separate validation and test sets. A plateau is local, not a global optimum.</p>
   <p class="fragment" style="font-size:0.62em; margin-top:0.35em;"><b>Ceiling criterion.</b> Call a low concept score a shortcut only if (1) training task accuracy ≥ 0.99, (2) held-out task accuracy has plateaued (median test), and (3) it is within 0.02 of a reference model with verified grounded concepts on the same data.</p>
   <p class="fragment" style="font-size:0.62em;"><b>What 60 times the data does.</b> Entangled held-out task accuracy climbs <span class="accent">0.65 to 0.90</span>; its concept F1 barely moves, <span class="warn">0.47 to 0.53</span>. The extra data improves the label, not the concepts.</p>
-  <p class="fragment accent" style="font-size:0.62em;">Verdict: <b>persistent semantic misalignment</b>. But held-out accuracy is still 0.07 below the 0.98 reference, so reaching the task-performance ceiling, condition 1, is <b>not yet established</b>.</p>
+  <p class="fragment accent" style="font-size:0.62em;">Verdict: <b>persistent semantic misalignment</b>. But the larger entangled runs also fail the fit check (training accuracy 0.972 and 0.952, below 0.99), and held-out accuracy is 0.07 below the 0.98 reference, so condition 1 is <b>not yet established</b>.</p>
   <p class="citation">Direction matches Marconato et al. (2023), Table 2: "Disentanglement (dis) can be very powerful to lower the frequency of RSs on XOR and MNIST-Addition data sets." The figures above are this notebook's own measurements, not the paper's.</p>
 </section>
 
@@ -782,7 +782,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
     <div class="card fragment">
       <h3 class="accent">Supervised by the sum and the product</h3>
       <p style="font-family:Consolas,monospace; font-size:1.05em; line-height:1.7;">d1 + d2 = 9<br/>d1 × d2 = 18<br/><span class="accent">3+6</span></p>
-      <p>The two digits are the roots of <code>x² − 9x + 18 = 0</code>. A sum and a product determine an unordered pair uniquely, so exactly one assignment survives.</p>
+      <p>The two digits are the roots of <code>x² − 9x + 18 = 0</code>. A sum and a product determine the <em>unordered</em> pair {3, 6} uniquely; they cannot say which image is the 3 and which the 6.</p>
     </div>
   </div>
   <p class="fragment accent" style="text-align:center; font-size:0.82em; margin-top:0.6em;">Adding a relationship over the same concepts removes alternatives that satisfied the first relationship. This is the learning objective factor.</p>
@@ -919,7 +919,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
 <section class="center">
   <h2>Concept supervision: the measured trade off</h2>
   <p class="dim" style="font-size:0.6em;">A loss on the true concept labels, weighted by λ, gives the light encoder a training signal that does not pass through the <code>OR</code>. Held-out data, mean ± sd over 5 seeds:</p>
-  <table style="font-size:0.54em; margin-top:0.3em;"><tr><th>λ</th><th>light F1</th><th>OOD acc., all scenes</th><th>OOD acc., GO scenes</th><th>in-dist. acc.</th></tr>
+  <table style="font-size:0.54em; margin-top:0.3em;"><tr><th>λ</th><th>in-dist. light F1</th><th>OOD acc., all scenes</th><th>OOD acc., GO scenes</th><th>in-dist. acc.</th></tr>
     <tr><td>0.0</td><td class="warn">0.000</td><td class="warn">0.743 ± 0.011</td><td class="accent">0.991 ± 0.004</td><td class="accent">0.991 ± 0.002</td></tr>
     <tr class="fragment"><td>0.2</td><td>0.344 ± 0.073</td><td>0.793 ± 0.015</td><td>0.971 ± 0.007</td><td>0.977 ± 0.006</td></tr>
     <tr class="fragment"><td>0.5</td><td>0.505 ± 0.051</td><td>0.818 ± 0.012</td><td>0.928 ± 0.024</td><td>0.955 ± 0.014</td></tr>
@@ -997,8 +997,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
   <p class="dim" style="font-size:0.6em; margin:0 0 0.4em 0;">A <b>semantic claim</b> says a learned concept means what we named it. "The light encoder's output is the probability that the light is red" is one; "the model stops at the right times" is not, because it concerns only the label.</p>
   <div class="cols">
     <div class="card">
-      <h3 class="accent">Supports a semantic claim</h3>
-      <p><b>Held-out</b> task accuracy shown to be <b>at its ceiling</b>, which separates a shortcut from undertraining and memorisation.</p>
+      <h3 class="accent">Evidence of concept grounding</h3>
       <p>Concept F1 reported <b>per concept</b> rather than averaged.</p>
       <p>Accuracy under a shift that <b>breaks a known confound</b>, scored <b>per concept combination</b>.</p>
       <p>A <b>combination frequency table</b> for the training data.</p>
@@ -1013,6 +1012,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
       <p>A low concept F1 <em>on its own</em>, with the ceiling check skipped.</p>
     </div>
   </div>
+  <p class="dim" style="font-size:0.52em; margin-top:0.4em;"><b>A separate diagnostic.</b> Showing <b>held-out task accuracy at its ceiling</b> is not evidence of grounding. It is the check that lets a low concept score be read as a <em>reasoning shortcut</em> rather than undertraining or memorisation.</p>
 </section>
 
 <!-- 27 -->
@@ -1048,7 +1048,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
       <td class="warn">red-light-only scenes 0.02</td>
     </tr>
   </table>
-  <p class="fragment note" style="margin-top:0.6em;">Training task accuracy sat at or near its ceiling in every measured case while concept quality ranged from 0.99 down to 0.00. Held-out task accuracy <em>did</em> flag the MNIST case; in-distribution accuracy stayed at 0.99 in the driving case, which only the per-cell shift test exposed. Each row needed a different measurement to surface.</p>
+  <p class="fragment note" style="margin-top:0.6em;">High training task accuracy coexisted with concept quality from 0.99 down to 0.00, though not every run reached the 0.99 fit threshold. Held-out task accuracy <em>did</em> flag the MNIST case; in-distribution accuracy stayed at 0.99 in the driving case, which only the per-cell shift test exposed. Each row needed a different measurement to surface.</p>
 </section>
 
 <!-- 28 -->

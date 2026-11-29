@@ -5,7 +5,7 @@ grounding in neurosymbolic learning.
 
 ## Interactive lesson
 
-**Right Answer, Wrong Concept**
+**Right Answer, Wrong Reason: Reasoning Shortcuts in Neurosymbolic Learning**
 
 If a model gets the right answer, how do we know it learned the
 concepts we intended?
@@ -122,9 +122,11 @@ Headline results (held-out data, mean ± sd over seeds):
   noisy light sensor produces false reds, and the `OR` rule turns each one into
   STOP.
 
-Training task accuracy stays at or near its ceiling in every case. Held-out
-task accuracy flags the MNIST case, and only the per-cell shift test exposes
-the driving case.
+High training task accuracy coexists with poor concept quality in these
+examples, but it is not at ceiling everywhere: the entangled encoder's mean
+training accuracy is 0.972 at 30,000 pairs and 0.952 at 120,000, below the
+0.99 fit threshold. Held-out task accuracy flags the MNIST case, and only the
+per-cell shift test exposes the driving case.
 
 ## Revisions after review
 
@@ -141,8 +143,10 @@ the driving case.
 - The MNIST ceiling criterion is explicit: training accuracy ≥ 0.99, a plateau
   (median held-out accuracy over the last 5 epochs within 0.01 of the 5 before),
   and held-out accuracy within 0.02 of a grounded reference. The plateau test
-  was revised after inspecting the learning curves (it originally used a 10-epoch
-  max-minus-min range), and a plateau does not establish global optimality.
+  was revised after inspecting the held-out learning curves (it originally used
+  a 10-epoch max-minus-min range), so it is exploratory; confirmatory work
+  should tune such criteria on a separate validation set and report a held-out
+  test set once. A plateau does not establish global optimality.
   Training configurations differ by size: 2,000 pairs for 100 epochs (5 seeds),
   30,000 for 30 epochs and 120,000 for 20 epochs (3 seeds each).
 - All stochastic results are reported as mean ± sd over seeds; dependencies are
@@ -178,10 +182,10 @@ All other figures and diagrams are original to this repository.
 files under `slides/assets/` are the original figures, kept for provenance; the
 deck itself embeds them, so it does not read from that directory.
 
-`reveal.js/` vendors [reveal.js](https://github.com/hakimel/reveal.js) v6 under
-the MIT licence. The deck inlines reveal.js v6, whose copyright banner is
-retained in the file; the full licence text is at
-`slides/reveal.js-LICENSE.txt`.
+The deck inlines [reveal.js](https://github.com/hakimel/reveal.js) v6, which
+is MIT licensed; its copyright banner is retained in `slides/deck.html` and the
+full licence text is at `slides/reveal.js-LICENSE.txt`. There is no separate
+`reveal.js/` directory.
 
 ## Licence
 
