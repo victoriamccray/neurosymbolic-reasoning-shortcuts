@@ -28,7 +28,8 @@ Both conditions matter, and this notebook checks both. A model with low concept 
 |---|---|---|
 | 1. Exhaustive three-concept XOR | Prior knowledge `K` | 2 · Structure |
 | 2. MNIST-Addition, entangled vs disentangled, with held-out evaluation | Concept extractor architecture | 3 · Inspect |
-| 3. Undertraining vs shortcut; Add + Multiply (cited, not reproduced) | Learning objective / multi-task learning | 4 · Constrain |
+| 3. Undertraining vs shortcut; Add + Multiply (cited, not reproduced) | Prior knowledge `K`, via multi-task learning | 4 · Constrain |
+| (not isolated experimentally) | Learning objective: discussed from the literature in Section 3 | |
 | 4. Driving scenario (transfer exercise) | Data structure and support | 5 · Transfer |
 | 5. Evaluation checklist | all four | 6 · Measure |
 | 6. Limitations and extensions | | |
@@ -379,6 +380,10 @@ Marconato et al. report a mitigation experiment on MNIST-AddMul under **restrict
 
 Why would a second task help? Knowing only the **sum** of two digits leaves several pairs (`3+6`, `4+5`, `2+7`, ...). Knowing the **sum and the product** pins the unordered pair down: `d1` and `d2` are the roots of `x^2 - (sum)x + (product) = 0`. The second relationship removes concept mappings that the first left open.
 
+**Which factor is this?** Marconato et al. (2023) place multi-task learning under **knowledge-based mitigation** (Section 5.1): training on both tasks amounts to the logical conjunction of the two tasks' prior knowledge (their Proposition 4, under assumptions A1 and A2). So this example belongs to **prior knowledge `K`**, like the XOR section.
+
+**The learning objective factor** is part of the theory but is not isolated by any experiment here. Marconato et al. (2023, §5.3) discuss objective-based mitigation, such as reconstruction penalties; this notebook covers it through the literature and do not isolate it experimentally.
+
 **We cite this result rather than reproduce it.** Our attempts at the addition-only arm under restricted support never reached ceiling task accuracy, so a local number would have failed condition 1 and shown an optimisation failure rather than a shortcut. Reproducing it end to end is listed in Section 6.
 """)
 
@@ -455,7 +460,7 @@ Three cells are fine (about 0.99). The fourth, **red light with no pedestrian**,
 md(r"""
 ### Mitigation: concept supervision, and what it costs
 
-Adding a loss on the true concept labels gives the light encoder a direct training signal that does not pass through the `OR`. We sweep its weight λ over 0, 0.2, 0.5 and 1.0, with 5 seeds each.
+Adding a loss on the true concept labels gives the light encoder a direct training signal that does not pass through the `OR`. (Marconato et al., 2023, §5.2, class concept supervision as a **data-based** mitigation.) We sweep its weight λ over 0, 0.2, 0.5 and 1.0, with 5 seeds each.
 
 **Prediction checkpoint.** As λ rises, what happens to (a) light F1, (b) shift accuracy, (c) in-distribution accuracy?
 """)
@@ -565,6 +570,7 @@ md(r"""
 What this notebook does **not** establish, stated so a reader does not have to infer it:
 
 - **Add + Multiply is cited, not reproduced** (Section 3). Reproducing the restricted-support MNIST-AddMul result end to end is the most valuable missing experiment.
+- **The learning objective factor is not isolated experimentally.** Objective-based mitigations such as reconstruction penalties (Marconato et al., 2023, §5.3) are discussed, not run.
 - **No matched conventional control for driving.** A non-symbolic classifier trained on the same confounded data would show how much of the shift-test failure is specific to the symbolic rule.
 - **The driving trade-off is simulator-specific.** It depends on the light-sensor noise level we chose.
 - **Small models and datasets.** Everything runs on a laptop CPU. The phenomena are documented at scale in rsbench (Bortolotti et al., 2024).

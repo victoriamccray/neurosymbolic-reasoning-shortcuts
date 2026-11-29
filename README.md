@@ -92,15 +92,19 @@ fourth controlled demonstration.
 
 ## What the materials cover
 
-The lesson is organised around the four factors that Marconato et al. (2023)
-identify as governing whether a reasoning shortcut exists, each with the
-mechanism that produces it and the diagnostic that exposes it.
+The lesson examines the four factors that Marconato et al. (2023) identify as
+governing whether a reasoning shortcut exists, using interactive experiments
+and literature-based examples. Following the paper's Section 5, multi-task
+learning (Add and Multiply) counts as prior knowledge and concept supervision
+as a data-based mitigation; the learning objective is covered from the
+literature rather than isolated experimentally.
 
 | Factor | Worked example | Diagnostic |
 | --- | --- | --- |
 | Prior knowledge `K` | XOR over three binary concepts, exhaustive | enumerate the label optimal mappings of the rule |
 | Concept extractor architecture | MNIST-Addition | swap encoder with data and rule held fixed, check the held-out ceiling, read the confusion matrix |
-| Learning objective | Add and Multiply (cited, not reproduced) | add a second relationship over the same concepts |
+| Prior knowledge `K`, via multi-task learning (Marconato et al., 2023, §5.1) | Add and Multiply (cited, not reproduced) | add a second rule over the same concepts |
+| Learning objective | discussed from the literature (e.g. reconstruction penalties, Marconato et al., 2023, §5.3), not isolated experimentally | n/a |
 | Data structure and support | driving scenario | per concept F1 plus a shift test containing all four concept combinations, scored per cell |
 
 Headline results (held-out data, mean ± sd over seeds):

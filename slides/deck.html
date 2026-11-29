@@ -439,7 +439,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
       <table style="font-size:0.55em; margin-top:0.35em;"><tr><th>Factor</th><th>Where it acts</th><th>What it fixes</th></tr>
         <tr><td class="warn">Prior knowledge <code>K</code></td><td>the rule: concepts to actions</td><td class="dim">how many concept assignments produce the right label</td></tr>
         <tr class="fragment"><td class="warn">Data structure and support</td><td>which frames were collected</td><td class="dim">which concept combinations are ever observed</td></tr>
-        <tr class="fragment"><td class="warn">Learning objective</td><td>the loss, on the actions only</td><td class="dim">which of those assignments are scored as optimal</td></tr>
+        <tr class="fragment"><td class="warn">Learning objective</td><td>the loss, on the actions only</td><td class="dim">which of those assignments are scored as optimal (covered here from the literature)</td></tr>
         <tr class="fragment"><td class="warn">Concept extractor architecture</td><td>the network: frame to concepts</td><td class="dim">which assignments the encoder is able to represent</td></tr>
       </table>
       <p class="fragment" style="font-size:0.62em; margin-top:0.45em;">Training pressure arrives at the label end only. Whatever concept values make the label come out right are, as far as the loss is concerned, correct ones.</p>
@@ -769,7 +769,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
     <span class="step">7 · Position</span><span class="step">8 · Challenge</span>
   </div>
   <div class="causes" style="margin-top:1.7em;">
-    <span class="cause done">Prior knowledge</span><span class="cause">Data support</span><span class="cause active">Objective</span><span class="cause done">Architecture</span>
+    <span class="cause active">Prior knowledge</span><span class="cause">Data support</span><span class="cause">Objective</span><span class="cause done">Architecture</span>
   </div>
   <h2>A second rule over the same concepts narrows what they can mean</h2>
   <p style="font-size:0.78em;">Take one training example: two images, whose true digits are 3 and 6. Under addition alone the model is told the answer is 9. Many digit pairs satisfy that.</p>
@@ -785,7 +785,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
       <p>The two digits are the roots of <code>x² − 9x + 18 = 0</code>. A sum and a product determine the <em>unordered</em> pair {3, 6} uniquely; they cannot say which image is the 3 and which the 6.</p>
     </div>
   </div>
-  <p class="fragment accent" style="text-align:center; font-size:0.82em; margin-top:0.6em;">Adding a relationship over the same concepts removes alternatives that satisfied the first relationship. This is the learning objective factor.</p>
+  <p class="fragment accent" style="text-align:center; font-size:0.82em; margin-top:0.6em;">Adding a relationship over the same concepts removes alternatives that satisfied the first. Marconato et al. (2023, §5.1) class this multi-task mitigation under <b>prior knowledge K</b>: training on both tasks amounts to the conjunction of the two rules.</p>
 </section>
 
 <!-- 19 -->
@@ -875,7 +875,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
 <!-- 21 -->
 <section class="center">
   <div class="causes">
-    <span class="cause done">Prior knowledge</span><span class="cause active">Data support</span><span class="cause done">Objective</span><span class="cause done">Architecture</span>
+    <span class="cause done">Prior knowledge</span><span class="cause active">Data support</span><span class="cause">Objective</span><span class="cause done">Architecture</span>
   </div>
   <h2>A confound in the training set</h2>
   <p style="font-size:0.8em;">Two concepts, one <code>OR</code> rule, and only the STOP decision is labelled. In every training scene a red light appears with a pedestrian and a pedestrian with a red light, so the two concepts are perfectly correlated. Each concept has its own encoder; the two share no parameters.</p>
@@ -1019,7 +1019,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
 <section>
   <h2>Stage-dependent mechanisms and diagnostics</h2>
   <div class="causes" style="font-size:0.42em; margin-top:0.5em;">
-    <span class="cause done">Prior knowledge</span><span class="cause done">Data support</span><span class="cause done">Objective</span><span class="cause done">Architecture</span>
+    <span class="cause done">Prior knowledge</span><span class="cause done">Data support</span><span class="cause">Objective</span><span class="cause done">Architecture</span>
   </div>
   <table style="font-size:0.6em; margin-top:0.5em;">
     <tr><th>Factor</th><th>Where</th><th>Mechanism</th><th>Diagnostic</th><th>Result</th></tr>
@@ -1036,7 +1036,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
       <td class="warn">held-out F1 0.53 vs 0.99</td>
     </tr>
     <tr class="fragment">
-      <td class="accent">Objective</td><td>Add + Multiply</td>
+      <td class="accent">Prior knowledge (multi-task)</td><td>Add + Multiply</td>
       <td class="dim" style="text-align:left;">A sum admits many digit pairs; a sum together with a product determines the pair.</td>
       <td class="dim" style="text-align:left;">Add a second relationship over the same concepts and re-measure.</td>
       <td class="warn">F1 0% to 99.8%</td>
@@ -1048,7 +1048,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
       <td class="warn">red-light-only scenes 0.02</td>
     </tr>
   </table>
-  <p class="fragment note" style="margin-top:0.6em;">High training task accuracy coexisted with concept quality from 0.99 down to 0.00, though not every run reached the 0.99 fit threshold. Held-out task accuracy <em>did</em> flag the MNIST case; in-distribution accuracy stayed at 0.99 in the driving case, which only the per-cell shift test exposed. Each row needed a different measurement to surface.</p>
+  <p class="fragment note" style="margin-top:0.6em;">High training task accuracy coexisted with concept quality from 0.99 down to 0.00, though not every run reached the 0.99 fit threshold. Held-out task accuracy <em>did</em> flag the MNIST case; in-distribution accuracy stayed at 0.99 in the driving case, which only the per-cell shift test exposed. Each row needed a different measurement to surface. The fourth factor, the <b>learning objective</b>, is covered from the literature: Marconato et al. (2023, §5.3) discuss objective-based mitigation, such as reconstruction penalties; it is not isolated experimentally here.</p>
 </section>
 
 <!-- 28 -->
