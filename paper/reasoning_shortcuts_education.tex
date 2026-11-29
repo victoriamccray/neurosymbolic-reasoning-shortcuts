@@ -39,15 +39,15 @@ Boolean reasoning to MNIST and simulated driving, to teach how such shortcuts
 arise, how to distinguish them from optimisation failure, and how to evaluate
 and mitigate them. The resource is organised around four factors identified by
 Marconato et al.: prior knowledge, architecture, learning objective, and data
-support, each illustrated through a worked example. Throughout, task accuracy
-stays near its ceiling while concept quality ranges from 0.998 to 0.000, so
-learners see one metric hide four mechanisms needing four different diagnostics.
+support, each illustrated through a worked example. Training task accuracy
+stays near its ceiling throughout while concept quality ranges from 0.99 to
+0.00, and each case needs its own diagnostic.
 
 \section{Leveling and prerequisite knowledge}
 
-The materials assume basic familiarity with supervised machine learning, neural
-networks, classification, train and test evaluation, and metrics such as
-accuracy and F1 score, together with elementary probability and Boolean logic.
+The materials assume basic familiarity with supervised learning, neural
+networks, train and test evaluation, accuracy and F1, elementary probability and
+Boolean logic.
 Prior knowledge of neurosymbolic learning, logic programming, or reasoning
 shortcuts is not required, and each term is defined at the point of use. The
 setup is introduced progressively through visual explanations and executable
@@ -99,7 +99,7 @@ By the end of the material a learner will be able to:
     complexity, sample size and hypothesis space.
   \item E. van Krieken, P. Minervini, E. Ponti, A. Vergari. \emph{Neurosymbolic
     Reasoning Shortcuts under the Independence Assumption.} NeSy 2025,
-    arXiv:2507.11357. Proves independence blocks uncertainty over combinations.
+    arXiv:2507.11357.
   \item A. Takemura, K. Inoue, M. Nishino. \emph{Constraint-Based Analysis of
     Reasoning Shortcuts in Neurosymbolic Learning.} 2026, arXiv:2604.23377.
     Deciding shortcut freeness is coNP-complete.
@@ -117,16 +117,23 @@ challenge. It runs offline with no build step, carries alternative text on every
 figure, respects \texttt{prefers-reduced-motion}, and measures each slide so
 none can overflow when projected.
 
-\textbf{Notebook.} A 26 cell Jupyter notebook making every diagnostic runnable
-end to end: the XOR enumeration, the entangled against disentangled encoder
-comparison with per concept F1 and confusion matrices, and the confounded
-driving scenario with a shift test and an interactive supervision sweep. Each
-cell is paired with a plain language explanation of why it is there.
+\textbf{Notebook.} A Jupyter notebook making every diagnostic runnable end to
+end: XOR enumeration, encoder comparison on held-out pairs with learning
+curves and an explicit ceiling criterion, and a driving scenario with a
+four-cell shift test and supervision sweep. Results are mean and standard
+deviation over 3 to 5 seeds; prediction checkpoints precede each experiment, and
+a lightweight mode runs in about two minutes on a laptop CPU.
 
-\textbf{Evaluation guidance.} Mitigation is a measured trade-off, not a monotone
-improvement: concept supervision raises out-of-distribution accuracy from 0.535
-to 0.855 while in-distribution accuracy falls from 0.988 to 0.920. A closing
-checklist separates evidence supporting a semantic claim from evidence leaving
-it open, and one result is deliberately marked as cited rather than reproduced.
+\textbf{Evaluation guidance.} Mitigation is a measured trade-off: in the
+driving simulator, concept supervision raises shift-test accuracy from 0.743 to
+0.837 while GO-scene accuracy falls from 0.991 to 0.873, because a noisy light
+sensor yields false red lights that the symbolic \texttt{OR} turns into false
+stops. On MNIST, as training pairs grow from 2,000 to 120,000, the entangled
+encoder's held-out task accuracy rises from 0.65 to 0.90 while concept F1 stays
+near 0.5: persistent semantic misalignment, but below the 0.98 grounded
+reference, so the ceiling is not established. \textbf{Revisions after review} (held-out MNIST evaluation, a
+four-cell shift test, corrected driving mechanisms) are kept visible as a worked
+example of the lesson: state the mechanism you claim, then run a test that could
+contradict it.
 
 \end{document}
