@@ -533,8 +533,8 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
   <div class="cols">
     <div class="card">
       <h3 class="accent">What a flip is</h3>
-      <p>An encoder that has learned <code>G1</code> and <code>G2</code> <em>inverted</em>: whenever the true concept is 0 it reports 1, and whenever the true concept is 1 it reports 0. <code>G3</code> is read correctly.</p>
-      <p>This is a complete, self consistent alternative semantics, wrong about two of the three concepts on every single row.</p>
+      <p>Imagine an encoder that reads <code>G1</code> and <code>G2</code> backwards. It reports 1 when the truth is 0, and 0 when the truth is 1. It reads <code>G3</code> correctly.</p>
+      <p>This is a consistent wrong meaning. It gets two of the three concepts wrong on every row.</p>
     </div>
     <div class="card">
       <h3 class="accent">Why the labels survive</h3>
