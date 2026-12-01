@@ -609,7 +609,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
       <text x="176" y="9" fill="#ff6b6b" font-size="11" text-anchor="middle" font-family="Helvetica">concept: latent</text>
       <text x="428" y="88" fill="#4fd1c5" font-size="11" text-anchor="middle" font-family="Helvetica">the only label</text>
     </svg>
-    <p style="flex:1; font-size:0.74em;">Two handwritten digit images go in. The encoder predicts a digit for each. A fixed rule adds the two predictions. <b>Only the sum carries a label</b>, so the individual digits are never supervised, exactly as <code>G1, G2, G3</code> were never supervised in the parity example.</p>
+    <p style="flex:1; font-size:0.74em;">The encoder guesses the digit in each image, and a fixed rule adds them. <b>Training only checks the sum</b>, never the digits, just as XOR only checked the label, never <code style="white-space:nowrap;">G1, G2, G3</code>.</p>
   </div>
   <div class="card" style="margin-top:0.5em; font-size:0.63em;">
     <h3 class="accent">Dataset card</h3>
