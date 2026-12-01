@@ -467,7 +467,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
       <p class="dim">Checked by scoring the latent concepts against held out concept annotations.</p>
     </div>
   </div>
-  <p class="fragment" style="font-size:0.76em; margin-top:0.6em;">Both conditions are required. A low concept score on its own is equally consistent with an undertrained or poorly optimised model, which is an ordinary engineering failure with an ordinary fix.</p>
+  <p class="fragment" style="font-size:0.76em; margin-top:0.6em;">Both conditions are required. A low concept score could also mean the model is simply undertrained, which more or better training would fix. A reasoning shortcut is different because the model has trained as well as it can and still learned the wrong concepts.</p>
   <p class="glossary fragment"><b>Ground truth</b> is verified, accurate data used as a benchmark to train, validate and test a model. Here the ground truth concept annotations are the true digit identities, or the true presence of a pedestrian. They are withheld from training and used only for scoring, which is what makes condition 2 measurable.</p>
   <p class="citation">Definition 1, Marconato et al. (2023), arXiv:2305.19951.</p>
 </section>
