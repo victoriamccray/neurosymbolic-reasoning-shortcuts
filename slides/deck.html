@@ -876,7 +876,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
   <div class="out fragment"><span class="k">in-distribution:</span> task_accuracy=<span class="good">0.991 ± 0.002</span>  pedestrian_f1=<span class="good">0.991</span>
                  light_f1=<span class="bad">0.000</span>          mean P(red)=<span class="bad">&lt; 0.001</span></div>
   <p class="fragment" style="font-size:0.66em; margin-top:0.4em;">The light encoder learned one thing, that the light is <b>never red</b>. GO scenes rewarded that answer, and STOP scenes didn't correct it, since the pedestrian sensor already handled them.</p>
-  <p class="glossary fragment"><b>Gradient.</b> How much the loss would change if a parameter moved slightly. Training steps each parameter against its gradient. Behind an <code>OR</code> whose other input is already confidently true, the light encoder's gradient is close to zero.</p>
+  <p class="glossary fragment"><b>Gradient.</b> The signal training uses to adjust each weight. It shows how much a small change would reduce the error. When the pedestrian sensor already makes the <code>OR</code> say STOP, changing the light encoder barely changes the answer, so its gradient is close to zero.</p>
 </section>
 
 <!-- 22 -->
