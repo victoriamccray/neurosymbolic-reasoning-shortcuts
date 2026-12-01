@@ -970,31 +970,31 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
   <div class="causes" style="font-size:0.42em; margin-top:0.5em;">
     <span class="cause done">Prior knowledge</span><span class="cause done">Data support</span><span class="cause">Objective</span><span class="cause done">Architecture</span>
   </div>
-  <table style="font-size:0.6em; margin-top:0.5em;">
+  <table style="font-size:0.66em; margin-top:0.5em;">
     <tr><th>Factor</th><th>Where</th><th>Mechanism</th><th>Diagnostic</th><th>Result</th></tr>
     <tr>
-      <td class="accent">Prior knowledge</td><td>3-way XOR</td>
-      <td class="dim" style="text-align:left;">Parity is invariant to inverting an even number of inputs, so three pairwise flips reproduce all eight labels.</td>
-      <td class="dim" style="text-align:left;">Enumerate the label optimal mappings of the rule.</td>
-      <td class="warn">4 optima</td>
+      <td class="accent">Prior knowledge</td><td>XOR</td>
+      <td class="dim" style="text-align:left;">Flipping two inputs keeps every label</td>
+      <td class="dim" style="text-align:left;">List the mappings the rule allows</td>
+      <td class="warn">4 fit</td>
     </tr>
     <tr class="fragment">
       <td class="accent">Architecture</td><td>MNIST-Addition</td>
-      <td class="dim" style="text-align:left;">A shared trunk conditions each digit prediction on both images, so a wrong pair can still sum correctly.</td>
-      <td class="dim" style="text-align:left;">Swap encoder, hold data and rule fixed; check the held-out ceiling; read the confusion matrix.</td>
-      <td class="warn">held-out F1 0.53 vs 0.99</td>
+      <td class="dim" style="text-align:left;">A shared network can pick a wrong pair with the right sum</td>
+      <td class="dim" style="text-align:left;">Swap the encoder, check held-out accuracy</td>
+      <td class="warn">F1 0.53 vs 0.99</td>
     </tr>
     <tr class="fragment">
       <td class="accent">Prior knowledge (multi-task)</td><td>Add + Multiply</td>
-      <td class="dim" style="text-align:left;">A sum admits many digit pairs; a sum together with a product determines the pair.</td>
-      <td class="dim" style="text-align:left;">Add a second relationship over the same concepts and re-measure.</td>
+      <td class="dim" style="text-align:left;">Sum plus product fixes the digit pair</td>
+      <td class="dim" style="text-align:left;">Add a second rule</td>
       <td class="warn">F1 0% to 99.8%</td>
     </tr>
     <tr class="fragment">
       <td class="accent">Data support</td><td>Driving</td>
-      <td class="dim" style="text-align:left;">Two perfectly correlated concepts under an OR gate; the cleaner sensor makes STOP, and the light encoder learns a constant "never red".</td>
-      <td class="dim" style="text-align:left;">Per concept F1 plus a shift test with all four combinations, scored per cell.</td>
-      <td class="warn">red-light-only scenes 0.02</td>
+      <td class="dim" style="text-align:left;">Concepts always co-occur, so the light encoder learns "never red"</td>
+      <td class="dim" style="text-align:left;">Shift test, scored per cell</td>
+      <td class="warn">red-only scenes 0.02</td>
     </tr>
   </table>
   <p class="fragment note" style="margin-top:0.6em;">Training accuracy was high in every trained model, yet concept quality ranged from 0.99 to 0.00. Each case needed its own check. Held-out accuracy flagged MNIST, and only the per-cell shift test caught the driving model. The learning objective factor is covered from the literature (Marconato et al., 2023, §5.3) and not tested here.</p>
@@ -1018,7 +1018,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
     <tr class="fragment"><td>Pure symbolic</td><td class="dim">transparent rules, auditable</td><td class="dim">grounding and perception are hard</td></tr>
     <tr class="fragment"><td class="accent">Neurosymbolic</td><td class="dim">learned perception together with explicit reasoning</td><td class="warn">whether the learned symbols are grounded as intended</td></tr>
   </table>
-  <p class="fragment" style="margin-top:0.7em; font-size:0.82em;">Neurosymbolic modelling itself is well established, with DeepProbLog and Logic Tensor Networks in use for several years. The open technical problem follows from the architecture's central promise: concepts are made explicit so that they can be reused, verified and explained, which is precisely why their semantics have to be checked rather than assumed.</p>
+  <p class="fragment" style="margin-top:0.7em; font-size:0.82em;">Neurosymbolic models such as DeepProbLog and Logic Tensor Networks have been used for years. Their promise is concepts we can reuse, check and explain, which is exactly why we have to verify what those concepts mean.</p>
   <p class="fragment accent" style="font-size:0.82em;">Reasoning shortcuts were formalised in 2023. The benchmark suite arrived in 2024, and the complexity results in 2026. The measurement practice is still being built.</p>
 </section>
 
