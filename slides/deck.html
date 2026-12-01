@@ -942,26 +942,25 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
     <span class="step">7 · Position</span><span class="step">8 · Challenge</span>
   </div>
   <h2>What counts as evidence for a semantic claim</h2>
-  <p style="font-size:0.62em; margin:0 0 0.3em 0;">Task accuracy asks whether the model gets the right answer. Concept validity asks whether it gets it <em>for the intended reason</em>. A high task score is evidence for the first only, so report the two separately.</p>
-  <p class="dim" style="font-size:0.6em; margin:0 0 0.4em 0;">A <b>semantic claim</b> says a learned concept means what we named it. "The light encoder's output is the probability that the light is red" is one; "the model stops at the right times" is not, because it concerns only the label.</p>
+  <p style="font-size:0.64em; margin:0 0 0.4em 0;">Task accuracy asks whether the answer is right. A <b>semantic claim</b> says a concept means what we named it, such as "this output detects red lights". The two need separate evidence.</p>
   <div class="cols">
     <div class="card">
       <h3 class="accent">Evidence of concept grounding</h3>
-      <p>Concept F1 reported <b>per concept</b> rather than averaged.</p>
-      <p>Accuracy under a shift that <b>breaks a known confound</b>, scored <b>per concept combination</b>.</p>
-      <p>A <b>combination frequency table</b> for the training data.</p>
-      <p>Ablating the <b>architecture</b> and the <b>rule</b> with data held fixed.</p>
-      <p>A <b>count of label optimal concept mappings</b> admitted by the rule.</p>
+      <p>Concept F1 for <b>each concept</b>, not averaged</p>
+      <p>A shift test that <b>breaks a known confound</b>, scored per combination</p>
+      <p>A table of which <b>concept combinations</b> appear in training</p>
+      <p>Changing the <b>architecture</b> or <b>rule</b> with the data held fixed</p>
+      <p>A <b>count of the concept mappings</b> the rule allows</p>
     </div>
     <div class="card">
       <h3 class="warn">Leaves the claim open</h3>
-      <p>High task accuracy on its own, above all on the <b>training</b> data.</p>
-      <p><b>Constraint satisfaction</b>, when the rule is applied directly to the network's own beliefs. It then holds by construction, making it a plumbing check rather than a validation.</p>
-      <p><b>Averaged</b> concept F1. The driving example had one concept at 0.99 and one at 0.00, averaging to a respectable number.</p>
-      <p>A low concept F1 <em>on its own</em>, with the ceiling check skipped.</p>
+      <p>High task accuracy alone, especially on <b>training</b> data</p>
+      <p><b>Constraint satisfaction</b>, which always holds when the rule runs on the model's own outputs</p>
+      <p><b>Averaged</b> concept F1, which can hide a concept at 0.00</p>
+      <p>A low concept F1 with <b>no ceiling check</b></p>
     </div>
   </div>
-  <p class="dim" style="font-size:0.52em; margin-top:0.4em;"><b>A separate diagnostic.</b> Showing <b>held-out task accuracy at its ceiling</b> is not evidence of grounding. It is the check that lets a low concept score be read as a <em>reasoning shortcut</em> rather than undertraining or memorisation.</p>
+  <p class="dim" style="font-size:0.56em; margin-top:0.45em;">The ceiling check is a separate step. It isn't evidence of grounding, but it is what lets a low concept score count as a <em>reasoning shortcut</em> rather than undertraining or memorisation.</p>
   <p class="citation">Messick (1995); Jacobs &amp; Wallach (2021), "Measurement and Fairness," <em>FAccT</em>.</p>
 </section>
 
