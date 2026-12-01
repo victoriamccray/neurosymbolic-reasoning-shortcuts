@@ -573,8 +573,8 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
     <tr><td style="text-align:left;">Flip 2 and 3</td><td class="dim">keep</td><td class="flipped">flip</td><td class="flipped">flip</td><td class="same">Yes</td></tr>
     <tr><td style="text-align:left;">Flip all three</td><td class="flipped">flip</td><td class="flipped">flip</td><td class="flipped">flip</td><td class="warn">No</td></tr>
   </table>
-  <p class="fragment" style="font-size:0.66em; margin-top:0.35em;"><b>Four</b> label preserving mappings within the family of bit flip transformations, and the training objective scores all four identically. Flipping an odd number of concepts changes the parity, so it changes the label.</p>
-  <p class="fragment accent" style="font-size:0.72em;">Enumerating by hand works at three concepts. At realistic sizes, rsbench's <code>count-rss</code> does the same job by encoding the shortcut condition as a propositional formula and calling a model counter.</p>
+  <p class="fragment" style="font-size:0.66em; margin-top:0.35em;"><b>Four</b> mappings keep every label correct, the intended one and three flips, and training scores all four as equally good. Flipping an odd number of concepts changes the label.</p>
+  <p class="fragment accent" style="font-size:0.72em;">Counting by hand works for three concepts. For larger problems, rsbench's <code>count-rss</code> tool does the counting automatically.</p>
   <p class="citation">count-rss: Bortolotti et al. (2024), arXiv:2406.10368. Exact and approximate #SAT counting over the set of label optimal concept mappings.</p>
 </section>
 
