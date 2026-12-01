@@ -491,8 +491,8 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
     </div>
     <div class="card" style="font-size:0.55em;">
       <h3 class="accent">Where it comes from</h3>
-      <p>A <b>parity check</b> is an error detection method that adds one extra binary digit to a block of data, chosen so that the total sum of the bits comes out even or odd as agreed. Receiving a block whose sum breaks that agreement flags a corrupted bit.</p>
-      <p>Marconato et al. (2023) analyse it because it is the smallest knowledge base whose <b>label optimal</b> concept assignments (ones reproducing every label exactly) are provably many. It ships as the <code>MNLogic XOR</code> task in <b>rsbench</b>.</p>
+      <p>A <b>parity check</b> adds one extra bit so the number of 1s comes out even (or odd). A block that breaks this rule has a corrupted bit.</p>
+      <p>Marconato et al. (2023) use XOR because it is the smallest rule with provably many <b>label optimal</b> concept assignments, ones that reproduce every label exactly. It is the <code>MNLogic XOR</code> task in <b>rsbench</b>.</p>
     </div>
     <div class="card" style="font-size:0.55em;">
       <h3 class="accent">What it stands for</h3>
@@ -501,7 +501,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
     </div>
   </div>
   <p class="lead fragment" style="text-align:center; margin-top:0.6em; font-size:0.95em;">
-    Question to hold onto: how many assignments of meaning to <code>G1, G2, G3</code><br/>reproduce all eight labels exactly?
+    Question to hold onto: how many meanings for <code style="white-space:nowrap;">G1, G2, G3</code><br/>reproduce all eight labels exactly?
   </p>
 </section>
 
