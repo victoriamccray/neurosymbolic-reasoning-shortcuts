@@ -1049,25 +1049,25 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
 
 <!-- backup: BDD-OIA -->
 <section>
-  <h2>The same failure, on a real driving corpus</h2>
+  <h2>The same failure on real driving data</h2>
   <div class="cols">
     <div class="card">
       <h3 class="accent">BDD-OIA</h3>
-      <p>Real dashcam frames annotated with <b>21 binary concepts</b> for obstacles on the road. The task is multi-label: which of forward, stop, left, right are safe.</p>
-      <p>Prior knowledge includes that moving forward is unsafe when pedestrians are present.</p>
+      <p>Real dashcam frames labelled with <b>21 yes/no concepts</b>, such as pedestrian or red light.</p>
+      <p>The model decides which actions are safe, using rules like "don't go forward if a pedestrian is present".</p>
     </div>
     <div class="card">
-      <h3 class="warn">The documented shortcut</h3>
-      <p>rsbench reports that models on this task commonly <em>confuse pedestrians with red lights</em>, because both imply the correct stop action on every training example.</p>
-      <p class="accent" style="font-size:0.95em;">This is the confound of the previous slides, arising on its own in real data rather than being imposed.</p>
+      <h3 class="warn">The known shortcut</h3>
+      <p>Models often <b>mistake pedestrians for red lights</b>, because both mean stop in the training data.</p>
+      <p class="accent">It's the same confound as our synthetic example, but here it arises on its own.</p>
     </div>
     <div class="card">
-      <h3 class="accent">What is available to run</h3>
-      <p>rsbench ships BDD-OIA together with a rendered synthetic counterpart, SDD-OIA, so data support can be varied deliberately while the visual domain is held similar.</p>
-      <p>It also ships the concept quality metrics and <code>count-rss</code>.</p>
+      <h3 class="accent">What you can run</h3>
+      <p>rsbench includes <span style="white-space:nowrap;">BDD-OIA</span> and a synthetic version, <span style="white-space:nowrap;">SDD-OIA</span>, for controlled experiments.</p>
+      <p>It also includes concept quality metrics and <code>count-rss</code>.</p>
     </div>
   </div>
-  <p class="fragment" style="font-size:0.8em; margin-top:0.6em;">The paradigm generalises past driving. Concept bottleneck models, DeepProbLog and Logic Tensor Networks all share the structure that creates the problem: a supervised label, a fixed rule, and latent concepts in between.</p>
+  <p class="fragment" style="font-size:0.72em; margin-top:0.6em;">The problem isn't specific to driving. Any model with a supervised label, a fixed rule and hidden concepts in between has the same risk, including concept bottleneck models, DeepProbLog and Logic Tensor Networks.</p>
   <p class="citation">Bortolotti, Marconato, Carraro, Morettin et al. (2024), "A Neuro-Symbolic Benchmark Suite for Concept Quality and Reasoning Shortcuts," NeurIPS 2024 Datasets &amp; Benchmarks Track, arXiv:2406.10368. BDD-OIA: Xu et al. (2020), CVPR.</p>
 </section>
 
