@@ -853,10 +853,10 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
     <text x="786" y="71" fill="#ff6b6b" font-size="12" text-anchor="middle" font-family="Helvetica">red</text>
     <text x="729" y="180" fill="#e8eaed" font-size="14" text-anchor="middle" font-family="Helvetica">y = stop · ŷ = go <tspan fill="#ff6b6b">✗</tspan></text>
   </svg>
-  <p class="src">The rounded label above each object shows the concept the encoder predicts for it. Teal labels are correct; the pink label is the shortcut, a pedestrian predicted as a red light. The two task construction follows the argument in Marconato et al. (2023), Fig. 1.</p>
-  <p class="fragment" style="font-size:0.72em; margin-top:0.4em;">Under <code>K1 = (pedestrian ∨ red ⇒ stop)</code> the shortcut is invisible, because both concepts imply the same action. It becomes visible when the concepts are reused under <code>K2</code>, where an emergency vehicle may ignore a red light but never a pedestrian.</p>
-  <p class="fragment accent" style="font-size:0.72em;">The same confound appears in real dashcam data (BDD-OIA), where models commonly mistake pedestrians for red lights. The next slides rebuild it on synthetic data, where the confound is known exactly.</p>
-  <p class="citation">This scenario recurs across the literature: introduced as Fig. 1 of Marconato et al. (2023), arXiv:2305.19951; instantiated on real dashcam data as BDD-OIA (Xu et al., 2020, <em>CVPR</em>); evaluated by BEARS (Marconato et al., 2024, <em>UAI</em>, arXiv:2402.12240); shipped as a task in rsbench (Bortolotti et al., 2024, <em>NeurIPS Datasets &amp; Benchmarks</em>, arXiv:2406.10368); and used again by Andolfi &amp; Giunchiglia (2025), arXiv:2510.25497.</p>
+  <p class="src">Labels show what the encoder predicts. Teal is correct; pink is the shortcut, a pedestrian read as a red light. After Marconato et al. (2023), Fig. 1.</p>
+  <p class="fragment" style="font-size:0.72em; margin-top:0.4em;">Under <code>K1</code> the shortcut is invisible, since pedestrian and red light both mean stop. Under <code>K2</code>, an emergency vehicle may pass a red light but never a pedestrian, so the mistake becomes a wrong GO.</p>
+  <p class="fragment accent" style="font-size:0.72em;">Models on real dashcam data (BDD-OIA) often make this same mistake. The next slides rebuild it on synthetic data, where the confound is known exactly.</p>
+  <p class="citation">Scenario from Marconato et al. (2023), Fig. 1; BDD-OIA (Xu et al., 2020); BEARS (Marconato et al., 2024); rsbench (Bortolotti et al., 2024); Andolfi &amp; Giunchiglia (2025).</p>
 </section>
 
 <!-- 21 -->
