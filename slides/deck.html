@@ -509,7 +509,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
 <section class="center">
   <h2>All eight inputs, each with its correct label</h2>
   <p class="dim" style="font-size:0.58em; max-width:900px; margin:0 auto;">
-    A dataset has <b>exhaustive concept support</b> when every combination of the concepts occurs in it. With three binary concepts there are 2³ = 8 combinations, and all eight are below, each paired with its true label. So collecting more data can't help, because there is nothing left to collect.
+    A dataset has <b>exhaustive concept support</b> when every combination of the concepts occurs in it. With three binary concepts there are 2³ = 8 combinations, and all eight are below, each paired with its true label. Every possible input is already here, so the problem can't be missing data.
   </p>
   <div class="cell" style="margin-top:0.5em;"><span class="cm"># enumerate the input space, then apply the rule</span>
 xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_table.g3</div>
