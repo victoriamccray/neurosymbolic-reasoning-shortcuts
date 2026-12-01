@@ -624,7 +624,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
 <!-- 12 -->
 <section>
   <h2>The variable under test: how the encoder sees the pair</h2>
-  <p class="dim" style="font-size:0.72em; margin-top:0;">This is the fourth factor, the concept extractor architecture. Task, data and rule are held identical across both conditions, so any difference in concept quality is attributable to this choice alone.</p>
+  <p style="font-size:0.7em; margin-top:0;">We compare two encoder designs. A <b class="accent">disentangled</b> encoder reads each image on its own. An <b class="warn">entangled</b> encoder reads both images together, so its guess for one digit can depend on the other. The task, data and rule stay the same, so any difference comes from this choice.</p>
   <svg viewBox="0 0 900 200" style="width:100%; max-width:840px; display:block; margin:0.2em auto;">
     <defs><marker id="ar2" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
       <path d="M0,0 L7,3 L0,6 z" fill="#7a8291"/></marker></defs>
