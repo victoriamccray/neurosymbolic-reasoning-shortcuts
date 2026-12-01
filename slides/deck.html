@@ -1089,8 +1089,8 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
     </tr>
     <tr class="fragment">
       <td class="accent" style="text-align:left;">van Krieken et al. (2025)</td>
-      <td class="dim" style="text-align:left;">The <b>independence assumption</b> fails. To speed up inference, most NeSy predictors score each concept bit separately, so their belief about a whole combination is only the product of the separate bits.</td>
-      <td class="dim" style="text-align:left;">A proof that a product of independent bits cannot put mass on two particular combinations and zero elsewhere. The model therefore has no way to say "either 3 and 6 or 4 and 5, and nothing between," and cannot be shortcut aware for most problems. Calibration has an architectural precondition.</td>
+      <td class="dim" style="text-align:left;">The <b>independence assumption</b> fails. Most NeSy models score each concept separately, so they can't hold a belief about a combination.</td>
+      <td class="dim" style="text-align:left;">A proof that such models can't say "either 3 and 6 or 4 and 5", so for most problems they can't be shortcut aware. Calibration needs the right architecture.</td>
     </tr>
     <tr class="fragment">
       <td class="accent" style="text-align:left;">Yang et al. (2024)</td>
