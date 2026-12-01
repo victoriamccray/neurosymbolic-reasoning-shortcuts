@@ -997,7 +997,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
       <td class="warn">red-light-only scenes 0.02</td>
     </tr>
   </table>
-  <p class="fragment note" style="margin-top:0.6em;">High training task accuracy coexisted with concept quality from 0.99 down to 0.00, though not every run reached the 0.99 fit threshold. Held-out task accuracy <em>did</em> flag the MNIST case; in-distribution accuracy stayed at 0.99 in the driving case, which only the per-cell shift test exposed. Each row needed a different measurement to surface. The fourth factor, the <b>learning objective</b>, is covered from the literature: Marconato et al. (2023, §5.3) discuss objective-based mitigation, such as reconstruction penalties; it is not isolated experimentally here.</p>
+  <p class="fragment note" style="margin-top:0.6em;">Training accuracy was high in every trained model, yet concept quality ranged from 0.99 to 0.00. Each case needed its own check. Held-out accuracy flagged MNIST, and only the per-cell shift test caught the driving model. The learning objective factor is covered from the literature (Marconato et al., 2023, §5.3) and not tested here.</p>
 </section>
 
 
