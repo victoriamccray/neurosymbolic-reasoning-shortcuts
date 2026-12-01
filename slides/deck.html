@@ -910,7 +910,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
 <!-- 23 -->
 <section class="center">
   <h2>Concept supervision: the measured trade off</h2>
-  <p class="dim" style="font-size:0.6em;">A loss on the true concept labels, weighted by λ, gives the light encoder a training signal that does not pass through the <code>OR</code>. Held-out data, mean ± sd over 5 seeds:</p>
+  <p class="dim" style="font-size:0.62em;">We add a loss on the true concept labels, with weight λ, so the light encoder can learn directly. Held-out data, mean ± sd over 5 seeds.</p>
   <table style="font-size:0.54em; margin-top:0.3em;"><tr><th>λ</th><th>in-dist. light F1</th><th>OOD acc., all scenes</th><th>OOD acc., GO scenes</th><th>in-dist. acc.</th></tr>
     <tr><td>0.0</td><td class="warn">0.000</td><td class="warn">0.743 ± 0.011</td><td class="accent">0.991 ± 0.004</td><td class="accent">0.991 ± 0.002</td></tr>
     <tr class="fragment"><td>0.2</td><td>0.344 ± 0.073</td><td>0.793 ± 0.015</td><td>0.971 ± 0.007</td><td>0.977 ± 0.006</td></tr>
@@ -919,13 +919,11 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
   </table>
   <p class="fragment lead" style="margin-top:0.35em; font-size:0.8em;">Overall OOD accuracy rises <span class="accent">0.743 to 0.837</span>. GO scenes fall <span class="warn">0.991 to 0.873</span>.</p>
   <div class="cols fragment" style="margin-top:0.3em;">
-    <div class="card" style="font-size:0.48em;"><h3 class="accent">Mechanism</h3>
-      <p>Not competition for shared capacity: the encoders share no parameters. Instead: the noisy light sensor caps a light classifier near 72% accuracy → supervision makes it predict red on some green-light scenes → the <code>OR</code> turns any red into STOP → <b>false STOPs on GO scenes</b>.</p>
-      <p>At λ = 1, 707 of 723 held-out in-distribution errors (98%) are false STOPs.</p>
+    <div class="card" style="font-size:0.56em;"><h3 class="accent">Why GO scenes get worse</h3>
+      <p>The light sensor is noisy, so even a well trained light encoder sometimes calls a green light red. The <code>OR</code> rule turns that into STOP. At λ = 1, <b>98% of in-distribution errors are false STOPs</b> on GO scenes.</p>
     </div>
-    <div class="card" style="font-size:0.48em;"><h3 class="warn">Impact</h3>
-      <p>The trade off comes from <b>sensor uncertainty combined with a symbolic OR</b> in this simulator, not from concept supervision in general. A cleaner sensor would shrink it.</p>
-      <p>Whether it is worth paying depends on how often deployment breaks the confound. Reporting task accuracy alone shows only the cost; the per-cell and concept columns show what it buys.</p>
+    <div class="card" style="font-size:0.56em;"><h3 class="warn">What it means</h3>
+      <p>The cost comes from a noisy sensor plus the <code>OR</code> rule, so it is specific to this simulator. The encoders share no parameters, so it isn't a capacity trade off. Whether it's worth paying depends on how often real driving breaks the confound.</p>
     </div>
   </div>
 </section>
