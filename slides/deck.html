@@ -613,11 +613,11 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
   </div>
   <div class="card" style="margin-top:0.5em; font-size:0.63em;">
     <h3 class="accent">Dataset card</h3>
-    <p class="dim" style="margin-bottom:0.35em;">A dataset card states what a dataset is and what it can be asked, so that a result is read against the design that produced it rather than against a general impression. Each claim later in this section rests on a specific line here.</p>
-    <p><b>Source.</b> MNIST (LeCun et al., 1998) via <code>torchvision.datasets</code>. Preprocessing is scaling to tensors, and that alone.</p>
-    <p><b>Construction.</b> All 100 ordered digit pairs, 20 replicas each (2,000 pairs), from MNIST's training images; larger runs use 300 and 1,200 replicas (30,000 and 120,000 pairs). <b>Held-out set:</b> 2,000 pairs built only from MNIST's separate test images. Concept support is exhaustive and balanced by design.</p>
-    <p><b>Answers.</b> Whether a shortcut is caused by the <em>architecture</em> or by the <em>rule</em>, because data support is held fixed and fully known across every run.</p>
-    <p><b>Leaves open.</b> Anything about selection bias or missing combinations, which requires restricted support. The driving section uses a separate generator for that.</p>
+    <p class="dim" style="margin-bottom:0.35em;">A dataset card says what the data is and what it can answer, so each result is read against how the data was built.</p>
+    <p><b>Source.</b> MNIST handwritten digits (LeCun et al., 1998), only scaled to tensors.</p>
+    <p><b>Construction.</b> Every one of the 100 digit pairs appears 20 times, giving 2,000 training pairs. Larger runs use 30,000 and 120,000 pairs. A separate set of 2,000 pairs, built only from MNIST's test images, is held out for testing.</p>
+    <p><b>Answers.</b> Whether the encoder's design causes a shortcut, since the data and the rule stay the same in every run.</p>
+    <p><b>Leaves open.</b> What happens when some digit pairs never appear. The driving example covers that.</p>
   </div>
 </section>
 
