@@ -660,18 +660,14 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
     <text x="685" y="170" fill="#ff6b6b" font-size="12" text-anchor="middle" font-family="Helvetica">p(digit 1 | both images) and p(digit 2 | both images)</text>
     <text x="685" y="188" fill="#7a8291" font-size="12" text-anchor="middle" font-family="Helvetica">Each answer may depend on the other image.</text>
   </svg>
+  <p class="fragment lead" style="text-align:center; font-size:0.85em; margin-top:0.3em;"><b>Predict before you run.</b> Which encoder will learn better digit concepts, and why? Commit to an answer before the next slide.</p>
   <p class="fragment" style="text-align:center; font-size:0.8em; margin-top:0.2em;">
     The entangled trunk can pick a <em>pair</em> of numbers that sums correctly while either number alone is wrong.<br/>
     <span class="accent">The disentangled encoder has to commit to a digit it can defend from one image.</span>
   </p>
 </section>
 
-<!-- 13 -->
-<section class="center">
-  <h2>Predict before you run</h2>
-  <p class="lead" style="margin-top:0.8em;">Which encoder do you expect to learn<br/><em>better digit concepts</em>, and why?</p>
-  <p class="fragment note" style="margin-top:1.2em;">Commit to an answer. The next slide is the measurement.</p>
-</section>
+
 
 <!-- 14 -->
 <section class="center">
@@ -774,34 +770,31 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
     <span class="cause active">Prior knowledge</span><span class="cause">Data support</span><span class="cause">Objective</span><span class="cause done">Architecture</span>
   </div>
   <h2>A second rule over the same concepts narrows what they can mean</h2>
-  <p style="font-size:0.78em;">Take one training example: two images, whose true digits are 3 and 6. Under addition alone the model is told the answer is 9. Many digit pairs satisfy that.</p>
+  <p style="font-size:0.7em;">Take two images showing 3 and 6. Under addition alone the label is 9, and many digit pairs give 9.</p>
   <div class="cols" style="margin-top:0.3em;">
     <div class="card">
       <h3 class="warn">Supervised by the sum only</h3>
       <p style="font-family:Consolas,monospace; font-size:1.05em; line-height:1.7;">d1 + d2 = 9<br/><span class="warn">0+9 &nbsp; 1+8 &nbsp; 2+7 &nbsp; 3+6 &nbsp; 4+5</span></p>
-      <p>Ten ordered pairs fit the observation. The loss has nothing to say about which one the encoder should pick, so an encoder that reads 3 as 4 and 6 as 5 is scored exactly as well.</p>
+      <p>Ten ordered pairs fit. An encoder that reads 3 as 4 and 6 as 5 scores exactly as well.</p>
     </div>
     <div class="card fragment">
       <h3 class="accent">Supervised by the sum and the product</h3>
       <p style="font-family:Consolas,monospace; font-size:1.05em; line-height:1.7;">d1 + d2 = 9<br/>d1 × d2 = 18<br/><span class="accent">3+6</span></p>
-      <p>The two digits are the roots of <code>x² − 9x + 18 = 0</code>. A sum and a product determine the <em>unordered</em> pair {3, 6} uniquely; they cannot say which image is the 3 and which the 6.</p>
+      <p>The digits are the roots of <code style="white-space:nowrap;">x² − 9x + 18 = 0</code>. That fixes the <em>unordered</em> pair {3, 6}, but not which image is which.</p>
     </div>
   </div>
-  <p class="fragment accent" style="text-align:center; font-size:0.82em; margin-top:0.6em;">Adding a relationship over the same concepts removes alternatives that satisfied the first. Marconato et al. (2023, §5.1) class this multi-task mitigation under <b>prior knowledge K</b>: training on both tasks amounts to the conjunction of the two rules.</p>
+  <p class="fragment accent" style="text-align:center; font-size:0.7em; margin-top:0.45em;">A second rule removes meanings the first allowed. Marconato et al. (2023, §5.1) class this multi-task mitigation under <b>prior knowledge K</b>, since training on both tasks amounts to combining the two rules.</p>
+  <div class="fragment" style="text-align:center; margin-top:0.3em; font-size:0.8em;">
+    <span class="badge cited">result cited from Marconato et al. (2023), not reproduced here</span>
+    <div class="metrics" style="margin-top:0.2em;">
+      <div class="metric bad"><div class="label">Concept F1<br/>addition only</div><div class="value">0%</div></div>
+      <div class="metric good"><div class="label">Concept F1<br/>add + multiply</div><div class="value">99.8%</div></div>
+    </div>
+    <p class="note dim" style="font-size:0.5em; margin-top:0.3em;">MNIST-AddMul with restricted data support. Not reproduced, because our addition-only runs never reached ceiling task accuracy.</p>
+  </div>
 </section>
 
-<!-- 19 -->
-<section class="center">
-  <span class="badge cited">result cited from the paper, not re-derived here</span>
-  <h2>Concept F1 under one rule and under two rules</h2>
-  <p class="dim" style="font-size:0.78em;">MNIST-AddMul under restricted data support: the same digit images, supervised first by their sum alone, then by sum and product jointly.</p>
-  <div class="metrics" style="margin-top:0.7em;">
-    <div class="metric bad"><div class="label">Concept F1<br/>addition only</div><div class="value">0%</div></div>
-    <div class="metric good fragment"><div class="label">Concept F1<br/>add + multiply</div><div class="value">99.8%</div></div>
-  </div>
-  <p class="fragment note" style="margin-top:0.9em;">Cited rather than reproduced. Local attempts at addition alone never reached ceiling task accuracy, so a local number would have failed condition 1 and shown an optimisation failure instead of a shortcut.</p>
-  <p class="citation">Marconato et al. (2023), MNIST-AddMul, restricted data support.</p>
-</section>
+
 
 <!-- ══════════════════ SECTION 5 | REAL-WORLD TRANSFER ══════════════════ -->
 
@@ -870,7 +863,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
   </svg>
   <p class="src">The rounded label above each object shows the concept the encoder predicts for it. Teal labels are correct; the pink label is the shortcut, a pedestrian predicted as a red light. The two task construction follows the argument in Marconato et al. (2023), Fig. 1.</p>
   <p class="fragment" style="font-size:0.72em; margin-top:0.4em;">Under <code>K1 = (pedestrian ∨ red ⇒ stop)</code> the shortcut is invisible, because both concepts imply the same action. It becomes visible when the concepts are reused under <code>K2</code>, where an emergency vehicle may ignore a red light but never a pedestrian.</p>
-  <p class="fragment accent" style="font-size:0.72em;">The next slides rebuild this on synthetic data, where the confound is imposed by hand and therefore known exactly rather than inferred.</p>
+  <p class="fragment accent" style="font-size:0.72em;">The same confound appears in real dashcam data (BDD-OIA), where models commonly mistake pedestrians for red lights. The next slides rebuild it on synthetic data, where the confound is known exactly.</p>
   <p class="citation">This scenario recurs across the literature: introduced as Fig. 1 of Marconato et al. (2023), arXiv:2305.19951; instantiated on real dashcam data as BDD-OIA (Xu et al., 2020, <em>CVPR</em>); evaluated by BEARS (Marconato et al., 2024, <em>UAI</em>, arXiv:2402.12240); shipped as a task in rsbench (Bortolotti et al., 2024, <em>NeurIPS Datasets &amp; Benchmarks</em>, arXiv:2406.10368); and used again by Andolfi &amp; Giunchiglia (2025), arXiv:2510.25497.</p>
 </section>
 
@@ -940,62 +933,21 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
   </div>
 </section>
 
-<!-- 24 -->
-<section>
-  <h2>The same failure, on a real driving corpus</h2>
-  <div class="cols">
-    <div class="card">
-      <h3 class="accent">BDD-OIA</h3>
-      <p>Real dashcam frames annotated with <b>21 binary concepts</b> for obstacles on the road. The task is multi-label: which of forward, stop, left, right are safe.</p>
-      <p>Prior knowledge includes that moving forward is unsafe when pedestrians are present.</p>
-    </div>
-    <div class="card">
-      <h3 class="warn">The documented shortcut</h3>
-      <p>rsbench reports that models on this task commonly <em>confuse pedestrians with red lights</em>, because both imply the correct stop action on every training example.</p>
-      <p class="accent" style="font-size:0.95em;">This is the confound of the previous slides, arising on its own in real data rather than being imposed.</p>
-    </div>
-    <div class="card">
-      <h3 class="accent">What is available to run</h3>
-      <p>rsbench ships BDD-OIA together with a rendered synthetic counterpart, SDD-OIA, so data support can be varied deliberately while the visual domain is held similar.</p>
-      <p>It also ships the concept quality metrics and <code>count-rss</code>.</p>
-    </div>
-  </div>
-  <p class="fragment" style="font-size:0.8em; margin-top:0.6em;">The paradigm generalises past driving. Concept bottleneck models, DeepProbLog and Logic Tensor Networks all share the structure that creates the problem: a supervised label, a fixed rule, and latent concepts in between.</p>
-  <p class="citation">Bortolotti, Marconato, Carraro, Morettin et al. (2024), "A Neuro-Symbolic Benchmark Suite for Concept Quality and Reasoning Shortcuts," NeurIPS 2024 Datasets &amp; Benchmarks Track, arXiv:2406.10368. BDD-OIA: Xu et al. (2020), CVPR.</p>
-</section>
+
 
 <!-- ══════════════════ SECTION 6 | MEASUREMENT SCIENCE ══════════════════ -->
 
-<!-- 25 -->
+
+
+<!-- 26 -->
 <section>
   <div class="stepper">
     <span class="step done">1 · Puzzle</span><span class="step done">2 · Structure</span><span class="step done">3 · Inspect</span>
     <span class="step done">4 · Constrain</span><span class="step done">5 · Transfer</span><span class="step here">6 · Measure</span>
     <span class="step">7 · Position</span><span class="step">8 · Challenge</span>
   </div>
-  <h2 style="margin-top:1.1em;">Task accuracy and concept validity answer different questions</h2>
-  <div class="cols" style="margin-top:0.5em;">
-    <div class="card">
-      <h3 class="accent">Predictive performance</h3>
-      <p>Does the system produce the right observable result?</p>
-      <p class="dim">Measured by task accuracy. Cheap, standard, and the number usually reported.</p>
-    </div>
-    <div class="card">
-      <h3 class="warn">Construct validity</h3>
-      <p>Does it produce that result <em>for the intended reason</em>?</p>
-      <p class="dim">Measured by evidence about the latent concepts. It requires its own evidence, separate from the first column.</p>
-    </div>
-  </div>
-  <p class="lead fragment accent" style="text-align:center; margin-top:0.7em; font-size:1.05em;">A high task score is evidence for the first claim only.</p>
-  <div class="band fragment">
-    <b>Two practices follow.</b> Report the two scores side by side rather than as one composite, so the task result and the concept result stay separately visible. State assumptions and limitations explicitly, so "concept support was exhaustive" and "the shift test broke a known confound" are part of the record instead of being inferred by a reader.
-  </div>
-  <p class="citation">Messick (1995); Jacobs &amp; Wallach (2021), "Measurement and Fairness," <em>FAccT</em>.</p>
-</section>
-
-<!-- 26 -->
-<section>
   <h2>What counts as evidence for a semantic claim</h2>
+  <p style="font-size:0.62em; margin:0 0 0.3em 0;">Task accuracy asks whether the model gets the right answer. Concept validity asks whether it gets it <em>for the intended reason</em>. A high task score is evidence for the first only, so report the two separately.</p>
   <p class="dim" style="font-size:0.6em; margin:0 0 0.4em 0;">A <b>semantic claim</b> says a learned concept means what we named it. "The light encoder's output is the probability that the light is red" is one; "the model stops at the right times" is not, because it concerns only the label.</p>
   <div class="cols">
     <div class="card">
@@ -1015,6 +967,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
     </div>
   </div>
   <p class="dim" style="font-size:0.52em; margin-top:0.4em;"><b>A separate diagnostic.</b> Showing <b>held-out task accuracy at its ceiling</b> is not evidence of grounding. It is the check that lets a low concept score be read as a <em>reasoning shortcut</em> rather than undertraining or memorisation.</p>
+  <p class="citation">Messick (1995); Jacobs &amp; Wallach (2021), "Measurement and Fairness," <em>FAccT</em>.</p>
 </section>
 
 <!-- 27 -->
@@ -1053,7 +1006,78 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
   <p class="fragment note" style="margin-top:0.6em;">High training task accuracy coexisted with concept quality from 0.99 down to 0.00, though not every run reached the 0.99 fit threshold. Held-out task accuracy <em>did</em> flag the MNIST case; in-distribution accuracy stayed at 0.99 in the driving case, which only the per-cell shift test exposed. Each row needed a different measurement to surface. The fourth factor, the <b>learning objective</b>, is covered from the literature: Marconato et al. (2023, §5.3) discuss objective-based mitigation, such as reconstruction penalties; it is not isolated experimentally here.</p>
 </section>
 
-<!-- 28 -->
+
+
+<!-- ══════════════════ SECTION 7 | POSITIONING ══════════════════ -->
+
+<!-- 29 -->
+<section>
+  <div class="stepper">
+    <span class="step done">1 · Puzzle</span><span class="step done">2 · Structure</span><span class="step done">3 · Inspect</span>
+    <span class="step done">4 · Constrain</span><span class="step done">5 · Transfer</span><span class="step done">6 · Measure</span>
+    <span class="step here">7 · Position</span><span class="step">8 · Challenge</span>
+  </div>
+  <h2 style="margin-top:1.1em;">How this compares with the two alternatives</h2>
+  <table style="font-size:0.65em; margin-top:0.4em;">
+    <tr><th>Approach</th><th>Strength</th><th>Weakness</th></tr>
+    <tr><td>End to end neural</td><td class="dim">strong perception, flexible representations</td><td class="dim">weak explicit semantics</td></tr>
+    <tr class="fragment"><td>Pure symbolic</td><td class="dim">transparent rules, auditable</td><td class="dim">grounding and perception are hard</td></tr>
+    <tr class="fragment"><td class="accent">Neurosymbolic</td><td class="dim">learned perception together with explicit reasoning</td><td class="warn">whether the learned symbols are grounded as intended</td></tr>
+  </table>
+  <p class="fragment" style="margin-top:0.7em; font-size:0.82em;">Neurosymbolic modelling itself is well established, with DeepProbLog and Logic Tensor Networks in use for several years. The open technical problem follows from the architecture's central promise: concepts are made explicit so that they can be reused, verified and explained, which is precisely why their semantics have to be checked rather than assumed.</p>
+  <p class="fragment accent" style="font-size:0.82em;">Reasoning shortcuts were formalised in 2023. The benchmark suite arrived in 2024, and the complexity results in 2026. The measurement practice is still being built.</p>
+</section>
+
+
+
+<!-- ══════════════════ SECTION 8 | LEARNER CHALLENGE ══════════════════ -->
+
+<!-- 31 -->
+<section class="center">
+  <div class="stepper">
+    <span class="step done">1 · Puzzle</span><span class="step done">2 · Structure</span><span class="step done">3 · Inspect</span>
+    <span class="step done">4 · Constrain</span><span class="step done">5 · Transfer</span><span class="step done">6 · Measure</span>
+    <span class="step done">7 · Position</span><span class="step here">8 · Challenge</span>
+  </div>
+  <p class="lead" style="margin-top:1.6em;">A model can learn the right rule<br/>over concepts with <span class="warn">unintended semantics</span>.</p>
+  <p class="big fragment accent" style="margin-top:1.1em;">What evidence would convince <em>you</em><br/>that a learned concept means<br/>what you think it means?</p>
+  <p class="fragment note" style="margin-top:1.2em;">Every diagnostic in this deck is runnable, end to end.<br/><code>reasoning_shortcuts.ipynb</code></p>
+</section>
+
+<!-- ══════════════════ BACKUP | FOR QUESTIONS ══════════════════ -->
+
+<!-- backup divider -->
+<section class="center">
+  <span class="badge">backup</span>
+  <h2>Backup slides</h2>
+  <p class="dim" style="font-size:0.8em;">Extra material for questions: the real driving corpus, related frameworks, and an efficiency note.</p>
+</section>
+
+<!-- backup: BDD-OIA -->
+<section>
+  <h2>The same failure, on a real driving corpus</h2>
+  <div class="cols">
+    <div class="card">
+      <h3 class="accent">BDD-OIA</h3>
+      <p>Real dashcam frames annotated with <b>21 binary concepts</b> for obstacles on the road. The task is multi-label: which of forward, stop, left, right are safe.</p>
+      <p>Prior knowledge includes that moving forward is unsafe when pedestrians are present.</p>
+    </div>
+    <div class="card">
+      <h3 class="warn">The documented shortcut</h3>
+      <p>rsbench reports that models on this task commonly <em>confuse pedestrians with red lights</em>, because both imply the correct stop action on every training example.</p>
+      <p class="accent" style="font-size:0.95em;">This is the confound of the previous slides, arising on its own in real data rather than being imposed.</p>
+    </div>
+    <div class="card">
+      <h3 class="accent">What is available to run</h3>
+      <p>rsbench ships BDD-OIA together with a rendered synthetic counterpart, SDD-OIA, so data support can be varied deliberately while the visual domain is held similar.</p>
+      <p>It also ships the concept quality metrics and <code>count-rss</code>.</p>
+    </div>
+  </div>
+  <p class="fragment" style="font-size:0.8em; margin-top:0.6em;">The paradigm generalises past driving. Concept bottleneck models, DeepProbLog and Logic Tensor Networks all share the structure that creates the problem: a supervised label, a fixed rule, and latent concepts in between.</p>
+  <p class="citation">Bortolotti, Marconato, Carraro, Morettin et al. (2024), "A Neuro-Symbolic Benchmark Suite for Concept Quality and Reasoning Shortcuts," NeurIPS 2024 Datasets &amp; Benchmarks Track, arXiv:2406.10368. BDD-OIA: Xu et al. (2020), CVPR.</p>
+</section>
+
+<!-- backup: frameworks -->
 <section>
   <h2>Complementary frameworks</h2>
   <p class="dim" style="font-size:0.66em; margin-top:0;">Each takes a different position on what to do once you accept that the label alone underdetermines the concepts.</p>
@@ -1093,27 +1117,7 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
   <p class="fragment note" style="margin-top:0.4em; font-size:0.52em;">A caution from Takemura et al.: a <em>discrimination</em> property on the constraints rules out shortcuts that swap two concepts and leaves longer permutation cycles standing. Their Fig. 2 gives a task whose constraint graph is fully connected and which still admits two shortcuts through a three cycle. Connectivity is insufficient, and so is any single structural check.</p>
 </section>
 
-<!-- ══════════════════ SECTION 7 | POSITIONING ══════════════════ -->
-
-<!-- 29 -->
-<section>
-  <div class="stepper">
-    <span class="step done">1 · Puzzle</span><span class="step done">2 · Structure</span><span class="step done">3 · Inspect</span>
-    <span class="step done">4 · Constrain</span><span class="step done">5 · Transfer</span><span class="step done">6 · Measure</span>
-    <span class="step here">7 · Position</span><span class="step">8 · Challenge</span>
-  </div>
-  <h2 style="margin-top:1.1em;">How this compares with the two alternatives</h2>
-  <table style="font-size:0.65em; margin-top:0.4em;">
-    <tr><th>Approach</th><th>Strength</th><th>Weakness</th></tr>
-    <tr><td>End to end neural</td><td class="dim">strong perception, flexible representations</td><td class="dim">weak explicit semantics</td></tr>
-    <tr class="fragment"><td>Pure symbolic</td><td class="dim">transparent rules, auditable</td><td class="dim">grounding and perception are hard</td></tr>
-    <tr class="fragment"><td class="accent">Neurosymbolic</td><td class="dim">learned perception together with explicit reasoning</td><td class="warn">whether the learned symbols are grounded as intended</td></tr>
-  </table>
-  <p class="fragment" style="margin-top:0.7em; font-size:0.82em;">Neurosymbolic modelling itself is well established, with DeepProbLog and Logic Tensor Networks in use for several years. The open technical problem follows from the architecture's central promise: concepts are made explicit so that they can be reused, verified and explained, which is precisely why their semantics have to be checked rather than assumed.</p>
-  <p class="fragment accent" style="font-size:0.82em;">Reasoning shortcuts were formalised in 2023. The benchmark suite arrived in 2024, and the complexity results in 2026. The measurement practice is still being built.</p>
-</section>
-
-<!-- 30 -->
+<!-- backup: efficiency -->
 <section>
   <span class="badge">secondary</span>
   <h2>An efficiency note</h2>
@@ -1127,20 +1131,6 @@ xor_table[<span class="st">"label"</span>] = xor_table.g1 ^ xor_table.g2 ^ xor_t
     <tr class="fragment"><td>Count the rule's optima</td><td class="dim">a model counter, before any training run</td></tr>
   </table>
   <p class="fragment accent" style="margin-top:0.6em; font-size:0.85em;">More validation does not have to mean more compute. Diagnosing which factor is operating tells you which intervention is even relevant.</p>
-</section>
-
-<!-- ══════════════════ SECTION 8 | LEARNER CHALLENGE ══════════════════ -->
-
-<!-- 31 -->
-<section class="center">
-  <div class="stepper">
-    <span class="step done">1 · Puzzle</span><span class="step done">2 · Structure</span><span class="step done">3 · Inspect</span>
-    <span class="step done">4 · Constrain</span><span class="step done">5 · Transfer</span><span class="step done">6 · Measure</span>
-    <span class="step done">7 · Position</span><span class="step here">8 · Challenge</span>
-  </div>
-  <p class="lead" style="margin-top:1.6em;">A model can learn the right rule<br/>over concepts with <span class="warn">unintended semantics</span>.</p>
-  <p class="big fragment accent" style="margin-top:1.1em;">What evidence would convince <em>you</em><br/>that a learned concept means<br/>what you think it means?</p>
-  <p class="fragment note" style="margin-top:1.2em;">Every diagnostic in this deck is runnable, end to end.<br/><code>reasoning_shortcuts.ipynb</code></p>
 </section>
 
 </div>

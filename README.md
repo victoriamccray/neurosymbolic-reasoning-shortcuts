@@ -33,9 +33,11 @@ Learners will:
 
 ### Interactive lesson
 
-`slides/deck.html` is a 31 slide reveal.js deck in eight sections: Puzzle,
+`slides/deck.html` is a 25 slide reveal.js deck in eight sections: Puzzle,
 Structure, Inspect, Constrain, Transfer, Measure, Position, Challenge. It
 opens on Clever Hans as a cross-domain hook and closes on a learner challenge.
+Three backup slides follow for questions: the BDD-OIA driving corpus, related
+frameworks, and an efficiency note.
 
 It is a single self-contained file. Every stylesheet, script and image is
 inlined, so it needs no other file, no build step and no network access. Open
