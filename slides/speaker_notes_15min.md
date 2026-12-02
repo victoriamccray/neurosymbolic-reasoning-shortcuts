@@ -1,76 +1,76 @@
 # Speaker notes: 15-minute talk
 
-For `slides/deck_15min.html`. Press `S` in the deck to see these notes in the speaker view. About 50 seconds per slide.
+For `slides/deck_15min.html`. Press `S` in the deck for the speaker view. About 50 seconds per slide.
 
 **1. Title**
 
-Hi, I'm Victoria McCray from Northeastern. This talk is about a model that gets the right answer for the wrong reason. Everything I show can be run in the notebook that comes with the slides.
+Victoria McCray, Northeastern. The topic is models that produce correct outputs from incorrect concepts. All results are reproducible in the accompanying notebook.
 
 **2. A horse that could not do arithmetic**
 
-Clever Hans answered arithmetic questions by tapping his hoof and was right 89% of the time. Pfungst changed one thing: the questioner didn't know the answer. Accuracy fell to 6%. Hans was reading the questioner's posture. Success alone doesn't tell you the mechanism, and that is the whole talk.
+Clever Hans answered arithmetic questions correctly 89% of the time. When the questioner did not know the answer, accuracy fell to 6%. The horse was reading the questioner's posture. Correct output did not identify the mechanism.
 
 **3. Measuring algorithmic bias across several fields**
 
-Every field that measures something hidden has this gap and its own name for it: the Clever Hans effect, construct irrelevant variance, construct validity. In neurosymbolic AI the hidden thing is the concepts. The fix is the same everywhere: report the outcome and the evidence about the mechanism separately.
+Several fields measure a hidden property through an observed score. Each has a term for the gap between the two. In neurosymbolic AI the hidden property is the concepts. The common practice is to report the outcome and the mechanism evidence separately.
 
 **4. Related concepts in algorithmic bias**
 
-Three related failures. Underrepresentation is missing data. Label proxies, as in Obermeyer et al., where predicting cost stood in for need. A reasoning shortcut is different: the label is right but the concepts are wrong. Coston shows how to test claims like these, and that testing logic runs through this talk.
+Three related failures. Underrepresentation is missing data. A proxy label replaces the intended target, as with cost for need in Obermeyer et al. A reasoning shortcut keeps the correct label but uses incorrect concepts. Coston gives a falsification test for related claims.
 
 **5. What a neurosymbolic model does**
 
-A neural encoder predicts concepts such as red light or pedestrian, and a fixed rule turns them into actions. Only the action is labelled. Marconato et al. name four places a shortcut can enter: the rule, the data, the loss and the encoder. I'll show examples for three; the objective is covered from the literature.
+An encoder predicts concepts. A fixed rule maps concepts to actions. Only the action is labelled. Marconato et al. identify four factors: the rule, the data, the loss and the encoder. Three are shown experimentally here. The objective is covered from the literature.
 
 **6. Definition**
 
-A reasoning shortcut needs two things. The model is as good as it can get on the training objective, and its concepts mean something else. Both matter, because a low concept score alone could just mean undertraining. Telling those apart is the core skill.
+Two conditions. The model is near optimal on the training objective. Its concepts differ from the ground truth. A low concept score alone is also consistent with undertraining, so both conditions are checked.
 
 **7. Before any network: three concepts and one rule**
 
-The smallest example. Three yes-or-no concepts, and the label is 1 when an odd number are on. There are only eight possible inputs, and we observe all of them. Ask yourself: how many ways of reading the concepts reproduce every label?
+Three binary concepts. The label is their XOR. All eight inputs are observed. The question is how many concept mappings reproduce every label.
 
 **8. The rule alone leaves four concept mappings**
 
-Four. The intended reading, plus flipping any two concepts, because two flips cancel out in XOR. Flipping one or all three breaks the labels. So even with perfect data the rule can't tell four meanings apart, and more data can't help. This is prior knowledge.
+Four. The identity, and the three mappings that flip two concepts. Flipping one or three changes the label. With complete data the rule still cannot distinguish these four. This is the prior knowledge factor.
 
 **9. MNIST-Addition: how the encoder sees the pair**
 
-Two handwritten digits go in, the guessed digits are added, and training only checks the sum. The disentangled encoder reads each image on its own. The entangled one reads both together. Ask the audience: which learns better digits? Pause before moving on.
+Two digit images, a fixed addition rule, and supervision on the sum only. The disentangled encoder processes each image separately. The entangled encoder processes both together. Pause for the prediction.
 
 **10. MNIST-Addition: the comparison and the ceiling check**
 
-The disentangled encoder learns the digits, with concept F1 around 0.97 to 0.99. The entangled one is perfect on its training pairs but only 65% right on new pairs. With 60 times more data, held-out accuracy reaches 0.90, but concept F1 only reaches 0.53. That's persistent misalignment. It still misses the ceiling check, so a shortcut is not yet established.
+Disentangled: held-out concept F1 0.97 to 0.99. Entangled at 2,000 pairs: 100% on training pairs, 65% held-out, F1 0.47. At 120,000 pairs: 90% held-out, F1 0.53. Concept quality does not improve with data. The ceiling check is not met, so the shortcut is not established.
 
 **11. A second rule over the same concepts**
 
-Knowing only the sum leaves many digit pairs. Knowing the sum and the product fixes the pair, though not which image is which. A second rule removes wrong meanings. Marconato et al. class this multi-task mitigation under prior knowledge.
+The sum alone admits several digit pairs. Sum and product determine the unordered pair. The second rule removes alternative mappings. Marconato et al. classify this under prior knowledge.
 
 **12. Concept F1 under one rule and under two rules**
 
-In their restricted-data experiment, concept F1 goes from 0% to 99.8% once multiplication is added. I cite this rather than reproduce it: my addition-only runs never reached the ceiling, so a local number wouldn't have been a fair test.
+Reported result, restricted data support: concept F1 0% with addition, 99.8% with addition and multiplication. Not reproduced here, because local addition-only runs did not reach the ceiling.
 
 **13. A driving scenario**
 
-The field's standard example. If pedestrians and red lights always appear together, a model can call a pedestrian a red light and still stop correctly. Under a second rule, where an emergency vehicle may pass a red light but never a pedestrian, the same mistake becomes a dangerous GO. Real dashcam models make this mistake.
+Pedestrian and red light co-occur in training, so a model can label a pedestrian as a red light and still stop. Under a second rule that allows emergency vehicles through red lights, this produces an incorrect GO. The same error is reported on BDD-OIA.
 
 **14. The shift test**
 
-Our synthetic version. In training the two concepts always occur together, so the light encoder learns to always say not red, yet in-distribution accuracy is 99%. Test every combination: three cells are fine, and red light with no pedestrian scores 0.02. The model drives through red lights.
+Synthetic version. The concepts always co-occur in training. The light encoder outputs not red for every input. In-distribution accuracy is 0.99. On an independent test, three cells score 0.99 and red light without pedestrian scores 0.02.
 
 **15. Concept supervision: the measured trade off**
 
-Supervising the concepts directly helps: shift accuracy rises from 0.74 to 0.84. But GO scenes drop from 0.99 to 0.87. The light sensor is noisy, so it sometimes sees red on a green light, and the OR rule turns that into STOP. At lambda 1, 98% of in-distribution errors are false stops. That's specific to this simulator.
+Concept supervision raises shift accuracy from 0.74 to 0.84 and lowers GO-scene accuracy from 0.99 to 0.87. The light sensor is noisy, so supervised predictions include false reds, and the OR rule converts them to STOP. At lambda 1, 98% of in-distribution errors are false stops. The effect is specific to this simulator.
 
 **16. Stage-dependent mechanisms and diagnostics**
 
-One lesson across four examples. Training accuracy was high in every trained model, while concept quality ranged from 0.99 to 0.00. Each case needed a different check to catch it.
+Training accuracy was high for every trained model. Concept quality ranged from 0.99 to 0.00. Each case required a different check.
 
 **17. Closing challenge**
 
-State the mechanism you claim, then run a test that could contradict it. Reviewers did exactly that to these materials, and the corrections are in the notebook. So, what evidence would convince you a learned concept means what you think it means? Thank you, and thanks to the Burroughs Wellcome Fund and the NeurIPS Foundation for supporting my attendance.
+State the claimed mechanism and run a test that could contradict it. The corrections made after review are documented in the notebook. Thanks to the Burroughs Wellcome Fund and the NeurIPS Foundation.
 
-**18. References** (leave up during questions)
+**18. References.** Leave up during questions.
 
 - Andolfi & Giunchiglia (2025). arXiv:2510.25497.
 - Bortolotti, Marconato, Carraro, Morettin et al. (2024). A Neuro-Symbolic Benchmark Suite for Concept Quality and Reasoning Shortcuts (rsbench). *NeurIPS Datasets & Benchmarks*. arXiv:2406.10368.
