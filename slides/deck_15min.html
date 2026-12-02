@@ -560,30 +560,12 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
     <text x="685" y="170" fill="#ff6b6b" font-size="12" text-anchor="middle" font-family="Helvetica">p(digit 1 | both images) and p(digit 2 | both images)</text>
     <text x="685" y="188" fill="#7a8291" font-size="12" text-anchor="middle" font-family="Helvetica">Each answer may depend on the other image.</text>
   </svg>
-  <p class="fragment lead" style="text-align:center; font-size:0.85em; margin-top:0.3em;"><b>Predict before you run.</b> Which encoder will learn better digit concepts, and why? Commit to an answer before the next slide.</p>
+  <p class="fragment lead" style="text-align:center; font-size:0.85em; margin-top:0.3em;"><b>Predict before you run.</b> Which encoder will learn better digit concepts, and why? Commit to an answer before the results.</p>
   <p class="fragment" style="text-align:center; font-size:0.8em; margin-top:0.2em;">
     The shared network can pick a <em>pair</em> of numbers that sums correctly while either number alone is wrong.<br/>
     <span class="accent">The disentangled encoder has to commit to a digit it can defend from one image.</span>
   </p>
   <aside class="notes">Two digit images, a fixed addition rule, and supervision on the sum only. The disentangled encoder processes each image separately. The entangled encoder processes both together. Pause for the prediction.</aside>
-</section>
-
-<section class="center">
-  <h2>MNIST-Addition: the comparison and the ceiling check</h2>
-  <table style="font-size:0.52em; margin-bottom:0.3em;">
-    <tr><th>Encoder</th><th>Training pairs</th><th>Held-out task acc.</th><th>Held-out concept F1</th></tr>
-    <tr><td class="accent">Disentangled</td><td>2,000</td><td>0.944 ± 0.004</td><td class="accent">0.972 ± 0.002</td></tr>
-    <tr><td class="warn">Entangled</td><td>2,000</td><td class="warn">0.648 ± 0.012</td><td class="warn">0.473 ± 0.005</td></tr>
-    <tr class="fragment"><td class="accent">Disentangled</td><td>30,000</td><td class="accent">0.978 ± 0.002</td><td class="accent">0.989 ± 0.001</td></tr>
-    <tr class="fragment"><td class="warn">Entangled</td><td>30,000</td><td>0.853 ± 0.004</td><td class="warn">0.520 ± 0.002</td></tr>
-    <tr class="fragment"><td class="warn">Entangled</td><td>120,000</td><td>0.904 ± 0.005</td><td class="warn">0.531 ± 0.001</td></tr>
-  </table>
-  <p class="note dim" style="font-size:0.52em;">Mean ± sd over 5 seeds at 2,000 pairs (100 epochs), 3 seeds otherwise (30 and 20 epochs). All runs passed a plateau test we chose after seeing the curves, so it is exploratory, and a plateau is not a global optimum.</p>
-  <p class="fragment" style="font-size:0.66em; margin-top:0.4em;"><b>Ceiling check.</b> A low concept score counts as a shortcut only if training accuracy is at least 0.99, held-out accuracy has levelled off, and it is within 0.02 of a model with correct concepts.</p>
-  <p class="fragment" style="font-size:0.66em;"><b>More data.</b> 60 times more pairs lifts held-out accuracy from <span class="accent">0.65 to 0.90</span>, but concept F1 only from <span class="warn">0.47 to 0.53</span>.</p>
-  <p class="fragment accent" style="font-size:0.66em;"><b>Verdict.</b> Persistent semantic misalignment, but not yet a proven shortcut. The large runs miss the 0.99 training check (0.972 and 0.952) and sit 0.07 below the 0.98 reference.</p>
-  <p class="citation">Direction matches Marconato et al. (2023), Table 2: "Disentanglement (dis) can be very powerful to lower the frequency of RSs on XOR and MNIST-Addition data sets." The figures above are this notebook's own measurements, not the paper's.</p>
-  <aside class="notes">Disentangled: held-out concept F1 0.97 to 0.99. Entangled at 2,000 pairs: 100% on training pairs, 65% held-out, F1 0.47. At 120,000 pairs: 90% held-out, F1 0.53. Concept quality does not improve with data. The ceiling check is not met, so the shortcut is not established.</aside>
 </section>
 
 <section>
@@ -611,6 +593,24 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   </div>
   <p class="fragment accent" style="text-align:center; font-size:0.7em; margin-top:0.45em;">A second rule removes meanings the first allowed. Marconato et al. (2023, §5.1) class this multi-task mitigation under <b>prior knowledge K</b>, since training on both tasks amounts to combining the two rules.</p>
     <aside class="notes">The sum alone admits several digit pairs. Sum and product determine the unordered pair. The second rule removes alternative mappings. Marconato et al. classify this under prior knowledge.</aside>
+</section>
+
+<section class="center">
+  <h2>MNIST-Addition: the comparison and the ceiling check</h2>
+  <table style="font-size:0.52em; margin-bottom:0.3em;">
+    <tr><th>Encoder</th><th>Training pairs</th><th>Held-out task acc.</th><th>Held-out concept F1</th></tr>
+    <tr><td class="accent">Disentangled</td><td>2,000</td><td>0.944 ± 0.004</td><td class="accent">0.972 ± 0.002</td></tr>
+    <tr><td class="warn">Entangled</td><td>2,000</td><td class="warn">0.648 ± 0.012</td><td class="warn">0.473 ± 0.005</td></tr>
+    <tr class="fragment"><td class="accent">Disentangled</td><td>30,000</td><td class="accent">0.978 ± 0.002</td><td class="accent">0.989 ± 0.001</td></tr>
+    <tr class="fragment"><td class="warn">Entangled</td><td>30,000</td><td>0.853 ± 0.004</td><td class="warn">0.520 ± 0.002</td></tr>
+    <tr class="fragment"><td class="warn">Entangled</td><td>120,000</td><td>0.904 ± 0.005</td><td class="warn">0.531 ± 0.001</td></tr>
+  </table>
+  <p class="note dim" style="font-size:0.52em;">Mean ± sd over 5 seeds at 2,000 pairs (100 epochs), 3 seeds otherwise (30 and 20 epochs). All runs passed a plateau test we chose after seeing the curves, so it is exploratory, and a plateau is not a global optimum.</p>
+  <p class="fragment" style="font-size:0.66em; margin-top:0.4em;"><b>Ceiling check.</b> A low concept score counts as a shortcut only if training accuracy is at least 0.99, held-out accuracy has levelled off, and it is within 0.02 of a model with correct concepts.</p>
+  <p class="fragment" style="font-size:0.66em;"><b>More data.</b> 60 times more pairs lifts held-out accuracy from <span class="accent">0.65 to 0.90</span>, but concept F1 only from <span class="warn">0.47 to 0.53</span>.</p>
+  <p class="fragment accent" style="font-size:0.66em;"><b>Verdict.</b> Persistent semantic misalignment, but not yet a proven shortcut. The large runs miss the 0.99 training check (0.972 and 0.952) and sit 0.07 below the 0.98 reference.</p>
+  <p class="citation">Direction matches Marconato et al. (2023), Table 2: "Disentanglement (dis) can be very powerful to lower the frequency of RSs on XOR and MNIST-Addition data sets." The figures above are this notebook's own measurements, not the paper's.</p>
+  <aside class="notes">Disentangled: held-out concept F1 0.97 to 0.99. Entangled at 2,000 pairs: 100% on training pairs, 65% held-out, F1 0.47. At 120,000 pairs: 90% held-out, F1 0.53. Concept quality does not improve with data. The ceiling check is not met, so the shortcut is not established.</aside>
 </section>
 
 <section class="center">
@@ -832,6 +832,8 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   <p class="dim" style="font-size:0.4em; margin-top:0.6em;">Figures from rsbench reproduced under CC BY-SA 4.0. All other material MIT licensed, github.com/victoriamccray/neurosymbolic-reasoning-shortcuts.</p>
   <aside class="notes">Reference list. Leave up during questions.</aside>
 </section>
+
+
 
 
 
