@@ -357,6 +357,72 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
 </section>
 
 <section>
+  <h2>Measuring algorithmic bias across several fields</h2>
+  <p class="dim" style="font-size:0.72em; margin-top:0.2em;">In each domain a score is observed, the mechanism producing it stays latent, and the field has its own name for the gap between the two.</p>
+
+  <div class="domains">
+    <div class="domain">
+      <svg viewBox="0 0 60 34" style="height:30px;"><path d="M18,4 L14,22 Q30,32 46,22 L42,4 Z" fill="none" stroke="#7a8291" stroke-width="3"/></svg>
+      <div class="dname">Animal cognition</div>
+      <div class="obs">Correct hoof count</div>
+      <div class="alt">posture cues</div>
+      <div class="gap">Clever Hans effect</div>
+    </div>
+    <div class="domain">
+      <svg viewBox="0 0 60 34" style="height:30px;"><rect x="14" y="3" width="32" height="28" rx="3" fill="none" stroke="#7a8291" stroke-width="3"/><line x1="21" y1="12" x2="39" y2="12" stroke="#7a8291" stroke-width="3"/><line x1="21" y1="21" x2="33" y2="21" stroke="#7a8291" stroke-width="3"/></svg>
+      <div class="dname">Educational testing</div>
+      <div class="obs">Correct exam answer</div>
+      <div class="alt">memorised pattern, item cues</div>
+      <div class="gap">Construct irrelevant variance</div>
+    </div>
+    <div class="domain">
+      <svg viewBox="0 0 60 34" style="height:30px;"><rect x="8" y="12" width="44" height="14" rx="3" fill="none" stroke="#7a8291" stroke-width="3"/><line x1="19" y1="12" x2="19" y2="5" stroke="#7a8291" stroke-width="3"/><line x1="30" y1="12" x2="30" y2="3" stroke="#7a8291" stroke-width="3"/><line x1="41" y1="12" x2="41" y2="5" stroke="#7a8291" stroke-width="3"/></svg>
+      <div class="dname">Psychometrics</div>
+      <div class="obs">High scale score</div>
+      <div class="alt">response style, proxy trait</div>
+      <div class="gap">Construct validity</div>
+    </div>
+    <div class="domain here">
+      <svg viewBox="0 0 60 34" style="height:30px;"><circle cx="14" cy="17" r="6" fill="none" stroke="#ff6b6b" stroke-width="3"/><circle cx="34" cy="7"  r="6" fill="none" stroke="#ff6b6b" stroke-width="3"/><circle cx="34" cy="27" r="6" fill="none" stroke="#ff6b6b" stroke-width="3"/><circle cx="52" cy="17" r="5" fill="none" stroke="#ff6b6b" stroke-width="3"/><line x1="20" y1="14" x2="28" y2="9"  stroke="#ff6b6b" stroke-width="2"/><line x1="20" y1="20" x2="28" y2="25" stroke="#ff6b6b" stroke-width="2"/><line x1="40" y1="9"  x2="47" y2="14" stroke="#ff6b6b" stroke-width="2"/><line x1="40" y1="25" x2="47" y2="20" stroke="#ff6b6b" stroke-width="2"/></svg>
+      <div class="dname">Neurosymbolic AI</div>
+      <div class="obs">Correct task label</div>
+      <div class="alt">a reasoning shortcut</div>
+      <div class="gap">Concept quality</div>
+    </div>
+  </div>
+
+  <div class="band fragment">
+    <b>What all four columns require.</b> Two scores reported separately: the outcome, and the evidence about the mechanism behind it. Here that is task accuracy and concept F1, each with its assumptions stated.
+  </div>
+  <p class="citation">Validity is a property of an interpretation rather than of an instrument: Messick (1995), <em>American Psychologist</em> 50(9). Carried into ML evaluation by Jacobs &amp; Wallach (2021), "Measurement and Fairness," <em>FAccT</em>.</p>
+</section>
+
+<section>
+  <h2>Related concepts in algorithmic bias</h2>
+  <div class="cols">
+    <div class="card" style="font-size:0.6em;">
+      <h3 class="dim">Underrepresentation</h3>
+      <p>Some concept combinations are thin or absent in the training support.</p>
+      <p class="accent" style="font-size:0.9em;">Diagnostic: a combination frequency table, computed before training.</p>
+    </div>
+    <div class="card" style="font-size:0.6em;">
+      <h3 class="dim">Label choice and proxies</h3>
+      <p>The recorded target stands in for the construct actually wanted. Obermeyer et al. (2019) found a widely deployed health algorithm predicting <em>cost</em> as a proxy for <em>need</em>; at equal risk scores, Black patients were considerably sicker.</p>
+      <p class="accent" style="font-size:0.9em;">Accuracy against the recorded label stayed high throughout.</p>
+    </div>
+    <div class="card" style="font-size:0.6em;">
+      <h3 class="warn">Reasoning shortcut</h3>
+      <p>The target is the intended one and the label is correct, while the concepts the model reasons over carry unintended semantics.</p>
+      <p class="accent" style="font-size:0.9em;">Diagnostic: evidence about the latent concepts themselves.</p>
+    </div>
+  </div>
+  <div class="band fragment">
+    Coston (2026) tests whether an algorithm predicts its intended outcome better than a forbidden proxy such as gender or race. This deck applies the same logic by making a claim and then running a test that could prove it wrong.
+  </div>
+  <p class="citation">Obermeyer, Powers, Vogeli &amp; Mullainathan (2019), "Dissecting racial bias in an algorithm used to manage the health of populations," <em>Science</em> 366:447. Coston (2026), "Falsifying Discriminant Validity of Predictive Algorithms," arXiv:2601.17146.</p>
+</section>
+
+<section>
   <h2>What a neurosymbolic model does, and the four places a shortcut enters</h2>
   <div style="display:flex; gap:1em; align-items:flex-start;">
     <div style="flex:0 0 30%;">

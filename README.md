@@ -39,7 +39,7 @@ opens on Clever Hans as a cross-domain hook and closes on a learner challenge.
 Three backup slides follow for questions: the BDD-OIA driving corpus, related
 frameworks, and an efficiency note.
 
-`slides/deck_15min.html` is a 16 slide subset of the same deck for a 15 minute
+`slides/deck_15min.html` is an 18 slide subset of the same deck for a 15 minute
 talk, ending on the learner challenge with funding acknowledgements.
 
 It is a single self-contained file. Every stylesheet, script and image is
