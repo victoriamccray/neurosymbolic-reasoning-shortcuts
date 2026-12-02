@@ -1,6 +1,6 @@
-# Speaker notes: 15-minute talk
+# Speaker notes: spotlight talk
 
-For `slides/deck_15min.html`. Press `S` in the deck for the speaker view. About 50 seconds per slide.
+For `slides/spotlight_talk.html`. Press `S` in the deck for the speaker view. About 50 seconds per slide.
 
 **1. Title**
 
