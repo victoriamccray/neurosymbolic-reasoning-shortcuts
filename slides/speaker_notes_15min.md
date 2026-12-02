@@ -4,7 +4,7 @@ For `slides/deck_15min.html`. Press `S` in the deck for the speaker view. About 
 
 **1. Title**
 
-Victoria McCray, Northeastern. The topic is models that produce correct outputs from incorrect concepts. All results are reproducible in the accompanying notebook.
+The topic is models that produce correct outputs from incorrect concepts. All results are reproducible in the accompanying notebook.
 
 **2. A horse that could not do arithmetic**
 
