@@ -38,13 +38,13 @@ Four. The identity, and the three mappings that flip two concepts. Flipping one 
 
 Two digit images, a fixed addition rule, and supervision on the sum only. The disentangled encoder processes each image separately. The entangled encoder processes both together. Pause for the prediction.
 
-**10. A second rule over the same concepts**
-
-The sum alone admits several digit pairs. Sum and product determine the unordered pair. The second rule removes alternative mappings. Marconato et al. classify this under prior knowledge.
-
-**11. MNIST-Addition: the comparison and the ceiling check**
+**10. MNIST-Addition: the comparison and the ceiling check**
 
 Disentangled: held-out concept F1 0.97 to 0.99. Entangled at 2,000 pairs: 100% on training pairs, 65% held-out, F1 0.47. At 120,000 pairs: 90% held-out, F1 0.53. Concept quality does not improve with data. The ceiling check is not met, so the shortcut is not established.
+
+**11. A second rule over the same concepts**
+
+The sum alone admits several digit pairs. Sum and product determine the unordered pair. The second rule removes alternative mappings. Marconato et al. classify this under prior knowledge.
 
 **12. Concept F1 under one rule and under two rules**
 
