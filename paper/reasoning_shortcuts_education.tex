@@ -31,8 +31,7 @@ with task supervision and symbolic reasoning. Following Marconato et al.
 conditions jointly: it attains maximal or near maximal likelihood on the
 training objective, and it diverges from ground truth concept semantics. Both
 conditions matter, because a low concept score alone is equally consistent with
-an undertrained or poorly optimised model, an ordinary engineering failure with
-an ordinary fix. Separating those two cases is the central skill taught here.
+an undertrained or poorly optimised model. Separating those two cases is the central skill taught here.
 
 The resource uses progressively richer interactive examples, from exhaustive
 Boolean reasoning to MNIST and simulated driving, to teach how such shortcuts
@@ -51,8 +50,7 @@ networks, train and test evaluation, accuracy and F1, elementary probability and
 Boolean logic.
 Prior knowledge of neurosymbolic learning, logic programming, or reasoning
 shortcuts is not required, and each term is defined at the point of use. The
-setup is introduced progressively through visual explanations and executable
-examples before moving to diagnosis and mitigation. The conceptual portions are
+conceptual portions are
 accessible to a broad technical audience, while the notebook exercises and
 architecture comparisons are best suited to advanced undergraduate and early
 graduate instruction, as well as early-career scientists.
@@ -116,8 +114,7 @@ under CC BY-SA 4.0.
 \textbf{Interactive lesson.} A 25 slide reveal.js deck in eight sections, with three backup slides,
 opening on Clever Hans as a cross-domain hook and closing on a learner
 challenge. It runs offline with no build step, carries alternative text on every
-figure, respects \texttt{prefers-reduced-motion}, and measures each slide so
-none can overflow when projected.
+figure, and respects \texttt{prefers-reduced-motion}.
 
 \textbf{Notebook.} A Jupyter notebook making every diagnostic runnable end to
 end: XOR enumeration, encoder comparison on held-out pairs with learning
@@ -133,9 +130,13 @@ sensor yields false red lights that the symbolic \texttt{OR} turns into false
 stops. On MNIST, as training pairs grow from 2,000 to 120,000, the entangled
 encoder's held-out task accuracy rises from 0.65 to 0.90 while concept F1 stays
 near 0.5: persistent semantic misalignment, but below the 0.98 grounded
-reference, so the ceiling is not established. The materials also record their own corrections, a held-out MNIST
-evaluation, a four-cell shift test and corrected driving mechanisms, as a worked
-example of the lesson: state the mechanism you claim, then run a test that could
-contradict it.
+reference, so the ceiling is not established. The materials also record their own corrections as a worked example of the
+lesson: state the mechanism you claim, then run a test that could contradict
+it.
+
+\begin{ack}
+The author thanks the Burroughs Wellcome Fund for travel support and the
+NeurIPS Foundation for financial assistance with registration.
+\end{ack}
 
 \end{document}
