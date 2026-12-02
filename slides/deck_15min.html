@@ -515,8 +515,8 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
 </section>
 
 <section>
-  <h2>The variable under test: how the encoder sees the pair</h2>
-  <p style="font-size:0.7em; margin-top:0;">We compare two encoder designs. A <b class="accent">disentangled</b> encoder reads each image on its own. An <b class="warn">entangled</b> encoder reads both images together, so its guess for one digit can depend on the other. The task, data and rule stay the same, so any difference comes from this choice.</p>
+  <h2>MNIST-Addition: how the encoder sees the pair</h2>
+  <p style="font-size:0.7em; margin-top:0;">Two handwritten digits go in, a fixed rule adds the guessed digits, and training only checks the sum. We compare two encoder designs. A <b class="accent">disentangled</b> encoder reads each image on its own. An <b class="warn">entangled</b> encoder reads both images together, so its guess for one digit can depend on the other. The task, data and rule stay the same, so any difference comes from this choice.</p>
   <svg viewBox="0 0 900 200" style="width:100%; max-width:840px; display:block; margin:0.2em auto;">
     <defs><marker id="ar2" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
       <path d="M0,0 L7,3 L0,6 z" fill="#7a8291"/></marker></defs>
@@ -560,7 +560,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
 </section>
 
 <section class="center">
-  <h2>The comparison and the ceiling check</h2>
+  <h2>MNIST-Addition: the comparison and the ceiling check</h2>
   <table style="font-size:0.52em; margin-bottom:0.3em;">
     <tr><th>Encoder</th><th>Training pairs</th><th>Held-out task acc.</th><th>Held-out concept F1</th></tr>
     <tr><td class="accent">Disentangled</td><td>2,000</td><td>0.944 ± 0.004</td><td class="accent">0.972 ± 0.002</td></tr>
