@@ -783,6 +783,24 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   <aside class="notes">Training accuracy was high for every trained model. Concept quality ranged from 0.99 to 0.00. Each case required a different check.</aside>
 </section>
 
+<section>
+  <div class="stepper">
+    <span class="step done">1 · Puzzle</span><span class="step done">2 · Structure</span><span class="step done">3 · Inspect</span>
+    <span class="step done">4 · Constrain</span><span class="step done">5 · Transfer</span><span class="step done">6 · Measure</span>
+    <span class="step here">7 · Position</span><span class="step">8 · Challenge</span>
+  </div>
+  <h2 style="margin-top:1.1em;">How this compares with the two alternatives</h2>
+  <table style="font-size:0.65em; margin-top:0.4em;">
+    <tr><th>Approach</th><th>Strength</th><th>Weakness</th></tr>
+    <tr><td>End to end neural</td><td class="dim">strong perception, flexible representations</td><td class="dim">weak explicit semantics</td></tr>
+    <tr class="fragment"><td>Pure symbolic</td><td class="dim">transparent rules, auditable</td><td class="dim">grounding and perception are hard</td></tr>
+    <tr class="fragment"><td class="accent">Neurosymbolic</td><td class="dim">learned perception together with explicit reasoning</td><td class="warn">whether the learned symbols are grounded as intended</td></tr>
+  </table>
+  <p class="fragment" style="margin-top:0.7em; font-size:0.82em;">Neurosymbolic models such as DeepProbLog and Logic Tensor Networks have been used for years. Their promise is concepts we can reuse, check and explain, which is exactly why we have to verify what those concepts mean.</p>
+  <p class="fragment accent" style="font-size:0.82em;">Reasoning shortcuts were formalised in 2023. The benchmark suite arrived in 2024, and the complexity results in 2026. The measurement practice is still being built.</p>
+  <aside class="notes">End-to-end neural models have strong perception and weak explicit semantics. Symbolic systems are transparent but struggle with perception. Neurosymbolic models combine both, and the open question is whether the learned symbols mean what was intended. The formal analysis is recent, from 2023 to 2026.</aside>
+</section>
+
 <section class="center">
   <div class="stepper">
     <span class="step done">1 · Puzzle</span><span class="step done">2 · Structure</span><span class="step done">3 · Inspect</span>
@@ -814,6 +832,8 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   <p class="dim" style="font-size:0.4em; margin-top:0.6em;">Figures from rsbench reproduced under CC BY-SA 4.0. All other material MIT licensed, github.com/victoriamccray/neurosymbolic-reasoning-shortcuts.</p>
   <aside class="notes">Reference list. Leave up during questions.</aside>
 </section>
+
+
 
 
 

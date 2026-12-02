@@ -66,11 +66,15 @@ Concept supervision raises shift accuracy from 0.74 to 0.84 and lowers GO-scene 
 
 Training accuracy was high for every trained model. Concept quality ranged from 0.99 to 0.00. Each case required a different check.
 
-**17. Closing challenge**
+**17. How this compares with the two alternatives**
+
+End-to-end neural models have strong perception and weak explicit semantics. Symbolic systems are transparent but struggle with perception. Neurosymbolic models combine both, and the open question is whether the learned symbols mean what was intended. The formal analysis is recent, from 2023 to 2026.
+
+**18. Closing challenge**
 
 State the claimed mechanism and run a test that could contradict it. The corrections made after review are documented in the notebook. Thanks to the Burroughs Wellcome Fund and the NeurIPS Foundation.
 
-**18. References.** Leave up during questions.
+**19. References.** Leave up during questions.
 
 - Andolfi & Giunchiglia (2025). arXiv:2510.25497.
 - Bortolotti, Marconato, Carraro, Morettin et al. (2024). A Neuro-Symbolic Benchmark Suite for Concept Quality and Reasoning Shortcuts (rsbench). *NeurIPS Datasets & Benchmarks*. arXiv:2406.10368.
