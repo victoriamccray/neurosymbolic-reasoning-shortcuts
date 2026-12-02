@@ -286,6 +286,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
     <em>Not All Neuro-Symbolic Concepts Are Created Equal: Analysis and Mitigation of Reasoning Shortcuts.</em>
     NeurIPS 2023. arXiv:2305.19951
   </p>
+  <aside class="notes">The topic is models that produce correct outputs from incorrect concepts. All results are reproducible in the accompanying notebook.</aside>
 </section>
 
 <section>
@@ -354,6 +355,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
     Observed success does not identify the mechanism producing it.
   </p>
   <p class="citation">Example and both figures from Pfungst, O. (1911), <em>Clever Hans (The Horse of Mr. von Osten): A Contribution to Experimental Animal and Human Psychology</em>, trans. C. L. Rahn, New York: Henry Holt. For the term's use in machine learning: Lapuschkin, Wäldchen, Binder, Montavon, Samek &amp; Müller (2019), "Unmasking Clever Hans predictors and assessing what machines really learn," <em>Nature Communications</em> 10:1096.</p>
+  <aside class="notes">Clever Hans answered arithmetic questions correctly 89% of the time. When the questioner did not know the answer, accuracy fell to 6%. The horse was reading the questioner&#x27;s posture. Correct output did not identify the mechanism.</aside>
 </section>
 
 <section>
@@ -395,6 +397,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
     <b>What all four columns require.</b> Two scores reported separately: the outcome, and the evidence about the mechanism behind it. Here that is task accuracy and concept F1, each with its assumptions stated.
   </div>
   <p class="citation">Validity is a property of an interpretation rather than of an instrument: Messick (1995), <em>American Psychologist</em> 50(9). Carried into ML evaluation by Jacobs &amp; Wallach (2021), "Measurement and Fairness," <em>FAccT</em>.</p>
+  <aside class="notes">Several fields measure a hidden property through an observed score. Each has a term for the gap between the two. In neurosymbolic AI the hidden property is the concepts. The common practice is to report the outcome and the mechanism evidence separately.</aside>
 </section>
 
 <section>
@@ -420,6 +423,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
     Coston (2026) tests whether an algorithm predicts its intended outcome better than a forbidden proxy such as gender or race. This deck applies the same logic by making a claim and then running a test that could prove it wrong.
   </div>
   <p class="citation">Obermeyer, Powers, Vogeli &amp; Mullainathan (2019), "Dissecting racial bias in an algorithm used to manage the health of populations," <em>Science</em> 366:447. Coston (2026), "Falsifying Discriminant Validity of Predictive Algorithms," arXiv:2601.17146.</p>
+  <aside class="notes">Three related failures. Underrepresentation is missing data. A proxy label replaces the intended target, as with cost for need in Obermeyer et al. A reasoning shortcut keeps the correct label but uses incorrect concepts. Coston gives a falsification test for related claims.</aside>
 </section>
 
 <section>
@@ -442,6 +446,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   <p class="fragment" style="font-size:0.62em; margin-top:0.45em;">Training pressure arrives at the label end only. Whatever concept values make the label come out right are, as far as the loss is concerned, correct ones.</p>
   <p class="glossary" style="margin-top:0.4em;"><b>Concept.</b> An intermediate, human interpretable variable that the neural encoder predicts and the fixed rule consumes, such as a digit's identity or "pedestrian present". Concepts are never supervised directly: only the final label is.</p>
   <p class="citation">Four factors: Marconato, Teso, Vergari &amp; Passerini (2023), arXiv:2305.19951. Figure: Bortolotti et al. (2024), "A Neuro-Symbolic Benchmark Suite for Concept Quality and Reasoning Shortcuts," NeurIPS 2024 Datasets &amp; Benchmarks, arXiv:2406.10368.</p>
+  <aside class="notes">An encoder predicts concepts. A fixed rule maps concepts to actions. Only the action is labelled. Marconato et al. identify four factors: the rule, the data, the loss and the encoder. Three are shown experimentally here. The objective is covered from the literature.</aside>
 </section>
 
 <section>
@@ -462,6 +467,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   <p class="fragment" style="font-size:0.76em; margin-top:0.6em;">Both conditions are required. A low concept score could also mean the model is simply undertrained, which more or better training would fix. A reasoning shortcut is different because the model has trained as well as it can and still learned the wrong concepts.</p>
   <p class="glossary fragment"><b>Ground truth</b> is verified, accurate data used as a benchmark to train, validate and test a model. Here the ground truth concept annotations are the true digit identities, or the true presence of a pedestrian. They are withheld from training and used only for scoring, which is what makes condition 2 measurable.</p>
   <p class="citation">Definition 1, Marconato et al. (2023), arXiv:2305.19951.</p>
+  <aside class="notes">Two conditions. The model is near optimal on the training objective. Its concepts differ from the ground truth. A low concept score alone is also consistent with undertraining, so both conditions are checked.</aside>
 </section>
 
 <section>
@@ -492,6 +498,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   <p class="lead fragment" style="text-align:center; margin-top:0.6em; font-size:0.95em;">
     Question to hold onto: how many meanings for <code style="white-space:nowrap;">G1, G2, G3</code><br/>reproduce all eight labels exactly?
   </p>
+  <aside class="notes">Three binary concepts. The label is their XOR. All eight inputs are observed. The question is how many concept mappings reproduce every label.</aside>
 </section>
 
 <section class="center">
@@ -512,6 +519,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   <p class="fragment" style="font-size:0.66em; margin-top:0.35em;"><b>Four</b> mappings keep every label correct, the intended one and three flips, and training scores all four as equally good. Flipping an odd number of concepts changes the label.</p>
   <p class="fragment accent" style="font-size:0.72em;">Counting by hand works for three concepts. For larger problems, rsbench's <code>count-rss</code> tool does the counting automatically.</p>
   <p class="citation">count-rss: Bortolotti et al. (2024), arXiv:2406.10368. Exact and approximate #SAT counting over the set of label optimal concept mappings.</p>
+  <aside class="notes">Four. The identity, and the three mappings that flip two concepts. Flipping one or three changes the label. With complete data the rule still cannot distinguish these four. This is the prior knowledge factor.</aside>
 </section>
 
 <section>
@@ -557,6 +565,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
     The shared network can pick a <em>pair</em> of numbers that sums correctly while either number alone is wrong.<br/>
     <span class="accent">The disentangled encoder has to commit to a digit it can defend from one image.</span>
   </p>
+  <aside class="notes">Two digit images, a fixed addition rule, and supervision on the sum only. The disentangled encoder processes each image separately. The entangled encoder processes both together. Pause for the prediction.</aside>
 </section>
 
 <section class="center">
@@ -574,6 +583,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   <p class="fragment" style="font-size:0.66em;"><b>More data.</b> 60 times more pairs lifts held-out accuracy from <span class="accent">0.65 to 0.90</span>, but concept F1 only from <span class="warn">0.47 to 0.53</span>.</p>
   <p class="fragment accent" style="font-size:0.66em;"><b>Verdict.</b> Persistent semantic misalignment, but not yet a proven shortcut. The large runs miss the 0.99 training check (0.972 and 0.952) and sit 0.07 below the 0.98 reference.</p>
   <p class="citation">Direction matches Marconato et al. (2023), Table 2: "Disentanglement (dis) can be very powerful to lower the frequency of RSs on XOR and MNIST-Addition data sets." The figures above are this notebook's own measurements, not the paper's.</p>
+  <aside class="notes">Disentangled: held-out concept F1 0.97 to 0.99. Entangled at 2,000 pairs: 100% on training pairs, 65% held-out, F1 0.47. At 120,000 pairs: 90% held-out, F1 0.53. Concept quality does not improve with data. The ceiling check is not met, so the shortcut is not established.</aside>
 </section>
 
 <section>
@@ -600,7 +610,8 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
     </div>
   </div>
   <p class="fragment accent" style="text-align:center; font-size:0.7em; margin-top:0.45em;">A second rule removes meanings the first allowed. Marconato et al. (2023, §5.1) class this multi-task mitigation under <b>prior knowledge K</b>, since training on both tasks amounts to combining the two rules.</p>
-  </section>
+    <aside class="notes">The sum alone admits several digit pairs. Sum and product determine the unordered pair. The second rule removes alternative mappings. Marconato et al. classify this under prior knowledge.</aside>
+</section>
 
 <section class="center">
   <div class="causes" style="margin-top:1.7em;">
@@ -615,6 +626,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   </div>
   <p class="fragment note" style="margin-top:0.9em;">Not reproduced, because our addition-only runs never reached ceiling task accuracy.</p>
   <p class="citation">Marconato et al. (2023), MNIST-AddMul, restricted data support.</p>
+  <aside class="notes">Reported result, restricted data support: concept F1 0% with addition, 99.8% with addition and multiplication. Not reproduced here, because local addition-only runs did not reach the ceiling.</aside>
 </section>
 
 <section>
@@ -683,6 +695,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   <p class="fragment" style="font-size:0.72em; margin-top:0.4em;">Under <code>K1</code> the shortcut is invisible, since pedestrian and red light both mean stop. Under <code>K2</code>, an emergency vehicle may pass a red light but never a pedestrian, so the mistake becomes a wrong GO.</p>
   <p class="fragment accent" style="font-size:0.72em;">Models on real dashcam data (BDD-OIA) often make this same mistake. The next slides rebuild it on synthetic data, where the confound is known exactly.</p>
   <p class="citation">Scenario from Marconato et al. (2023), Fig. 1; BDD-OIA (Xu et al., 2020); BEARS (Marconato et al., 2024); rsbench (Bortolotti et al., 2024); Andolfi &amp; Giunchiglia (2025).</p>
+  <aside class="notes">Pedestrian and red light co-occur in training, so a model can label a pedestrian as a red light and still stop. Under a second rule that allows emergency vehicles through red lights, this produces an incorrect GO. The same error is reported on BDD-OIA.</aside>
 </section>
 
 <section class="center">
@@ -710,6 +723,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   <p class="runlabel fragment" style="margin-top:0.3em;">recorded output · independent shift test · mean ± sd over 5 seeds</p>
   <div class="out fragment"><span class="k">OOD:</span> task_accuracy=<span class="bad">0.743 ± 0.011</span>  pedestrian_f1=<span class="good">0.989</span>  light_f1=<span class="bad">0.000</span></div>
   <p class="fragment dim" style="font-size:0.56em; margin-top:0.35em;"><b>Correction.</b> An earlier version tested only the two disagreement cells. Both are STOP scenes, so a model that always said STOP would have scored 100% on it.</p>
+  <aside class="notes">Synthetic version. The concepts always co-occur in training. The light encoder outputs not red for every input. In-distribution accuracy is 0.99. On an independent test, three cells score 0.99 and red light without pedestrian scores 0.02.</aside>
 </section>
 
 <section class="center">
@@ -730,6 +744,7 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
       <p>The cost comes from a noisy sensor plus the <code>OR</code> rule, so it is specific to this simulator. The encoders share no parameters, so it isn't a capacity trade off. Whether it's worth paying depends on how often real driving breaks the confound.</p>
     </div>
   </div>
+  <aside class="notes">Concept supervision raises shift accuracy from 0.74 to 0.84 and lowers GO-scene accuracy from 0.99 to 0.87. The light sensor is noisy, so supervised predictions include false reds, and the OR rule converts them to STOP. At lambda 1, 98% of in-distribution errors are false stops. The effect is specific to this simulator.</aside>
 </section>
 
 <section>
@@ -765,6 +780,25 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
     </tr>
   </table>
   <p class="fragment note" style="margin-top:0.6em;">Training accuracy was high in every trained model, yet concept quality ranged from 0.99 to 0.00. Each case needed its own check. Held-out accuracy flagged MNIST, and only the per-cell shift test caught the driving model. The learning objective factor is covered from the literature (Marconato et al., 2023, §5.3) and not tested here.</p>
+  <aside class="notes">Training accuracy was high for every trained model. Concept quality ranged from 0.99 to 0.00. Each case required a different check.</aside>
+</section>
+
+<section>
+  <div class="stepper">
+    <span class="step done">1 · Puzzle</span><span class="step done">2 · Structure</span><span class="step done">3 · Inspect</span>
+    <span class="step done">4 · Constrain</span><span class="step done">5 · Transfer</span><span class="step done">6 · Measure</span>
+    <span class="step here">7 · Position</span><span class="step">8 · Challenge</span>
+  </div>
+  <h2 style="margin-top:1.1em;">How this compares with the two alternatives</h2>
+  <table style="font-size:0.65em; margin-top:0.4em;">
+    <tr><th>Approach</th><th>Strength</th><th>Weakness</th></tr>
+    <tr><td>End to end neural</td><td class="dim">strong perception, flexible representations</td><td class="dim">weak explicit semantics</td></tr>
+    <tr class="fragment"><td>Pure symbolic</td><td class="dim">transparent rules, auditable</td><td class="dim">grounding and perception are hard</td></tr>
+    <tr class="fragment"><td class="accent">Neurosymbolic</td><td class="dim">learned perception together with explicit reasoning</td><td class="warn">whether the learned symbols are grounded as intended</td></tr>
+  </table>
+  <p class="fragment" style="margin-top:0.7em; font-size:0.82em;">Neurosymbolic models such as DeepProbLog and Logic Tensor Networks have been used for years. Their promise is concepts we can reuse, check and explain, which is exactly why we have to verify what those concepts mean.</p>
+  <p class="fragment accent" style="font-size:0.82em;">Reasoning shortcuts were formalised in 2023. The benchmark suite arrived in 2024, and the complexity results in 2026. The measurement practice is still being built.</p>
+  <aside class="notes">End-to-end neural models have strong perception and weak explicit semantics. Symbolic systems are transparent but struggle with perception. Neurosymbolic models combine both, and the open question is whether the learned symbols mean what was intended. The formal analysis is recent, from 2023 to 2026.</aside>
 </section>
 
 <section class="center">
@@ -777,7 +811,31 @@ Monokai style - ported by Luigi Maselli - http://grigio.org
   <p class="big fragment accent" style="margin-top:1.1em;">What evidence would convince <em>you</em><br/>that a learned concept means<br/>what you think it means?</p>
   <p class="fragment note" style="margin-top:1.2em;">Every diagnostic in this deck is runnable, end to end.<br/><code>reasoning_shortcuts.ipynb</code></p>
   <p class="dim" style="font-size:0.42em; margin-top:2.2em;">Thanks to the Burroughs Wellcome Fund for travel support and the NeurIPS Foundation for a NeurIPS 2026 Financial Assistance Award.</p>
+  <aside class="notes">State the claimed mechanism and run a test that could contradict it. The corrections made after review are documented in the notebook. Thanks to the Burroughs Wellcome Fund and the NeurIPS Foundation.</aside>
 </section>
+
+<section>
+  <h2>References</h2>
+  <ul style="font-size:0.48em; line-height:1.45; list-style:none; padding-left:0; margin-top:0.4em;">
+      <li>Andolfi &amp; Giunchiglia (2025). arXiv:2510.25497.</li>
+      <li>Bortolotti, Marconato, Carraro, Morettin et al. (2024). A Neuro-Symbolic Benchmark Suite for Concept Quality and Reasoning Shortcuts (rsbench). <em>NeurIPS Datasets &amp; Benchmarks</em>. arXiv:2406.10368.</li>
+      <li>Coston (2026). Falsifying Discriminant Validity of Predictive Algorithms. arXiv:2601.17146.</li>
+      <li>Jacobs &amp; Wallach (2021). Measurement and Fairness. <em>FAccT</em>.</li>
+      <li>Lapuschkin, Wäldchen, Binder, Montavon, Samek &amp; Müller (2019). Unmasking Clever Hans predictors and assessing what machines really learn. <em>Nature Communications</em> 10:1096.</li>
+      <li>Marconato, Bortolotti, van Krieken, Vergari, Passerini &amp; Teso (2024). BEARS Make Neuro-Symbolic Models Aware of their Reasoning Shortcuts. <em>UAI</em>. arXiv:2402.12240.</li>
+      <li>Marconato, Teso, Vergari &amp; Passerini (2023). Not All Neuro-Symbolic Concepts Are Created Equal: Analysis and Mitigation of Reasoning Shortcuts. <em>NeurIPS</em>. arXiv:2305.19951.</li>
+      <li>Messick (1995). Validity of psychological assessment. <em>American Psychologist</em> 50(9).</li>
+      <li>Obermeyer, Powers, Vogeli &amp; Mullainathan (2019). Dissecting racial bias in an algorithm used to manage the health of populations. <em>Science</em> 366:447.</li>
+      <li>Pfungst (1911). <em>Clever Hans (The Horse of Mr. von Osten)</em>, trans. C. L. Rahn. Henry Holt.</li>
+      <li>Xu et al. (2020). Explainable object-induced action decision for autonomous vehicles (BDD-OIA). <em>CVPR</em>.</li>
+  </ul>
+  <p class="dim" style="font-size:0.4em; margin-top:0.6em;">Figures from rsbench reproduced under CC BY-SA 4.0. All other material MIT licensed, github.com/victoriamccray/neurosymbolic-reasoning-shortcuts.</p>
+  <aside class="notes">Reference list. Leave up during questions.</aside>
+</section>
+
+
+
+
 
 
 
